@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@1,400&family=Bodoni+Moda:opsz,wght@6..96,500&family=Mrs+Saint+Delafield&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bosque:#18241d;--bosque2:#22342a;--bosque3:#2b4034;--merlot:#3A1027;--merlot2:#4a1633;--crema:#f3ede4;--lila:#c9b4e3;--vino:#5b1a36;--suave:#c3cec5;--linea:rgba(201,180,227,.3)}
+:root{color-scheme:dark;--bosque:#18241d;--bosque2:#22342a;--bosque3:#2b4034;--merlot:#3A1027;--merlot2:#4a1633;--crema:#f3ede4;--lila:#c9b4e3;--vino:#8B1E3F;--suave:#c3cec5;--linea:rgba(201,180,227,.3)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
@@ -91,7 +91,7 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:
 .tc h3{font-size:clamp(20px,9.5cqi,34px);white-space:nowrap;max-width:100%}
 .tc .si{margin:0;font-size:20px;line-height:1.35;color:var(--lila)}
 .tc .d{margin:0;font-size:15px;line-height:1.7;color:var(--suave)}
-.tc .tag{margin-top:auto;padding:8px 16px;border-radius:999px;background:rgba(91,26,54,.55);border:1px solid rgba(201,180,227,.25);font-size:12.5px;letter-spacing:.12em;color:#ead9e2}
+.tc .tag{margin-top:auto;padding:8px 16px;border-radius:999px;background:rgba(139,30,63,.55);border:1px solid rgba(201,180,227,.25);font-size:12.5px;letter-spacing:.12em;color:#ead9e2}
 .retiro{margin:40px auto 0;max-width:720px;text-align:center;font-size:15px;color:var(--suave)}
 .retiro .it{font-size:21px;color:var(--crema)}
 </style>
@@ -132,7 +132,7 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:
 .op{container-type:inline-size}
 .op b{font-weight:500;font-size:17px;line-height:1.2;white-space:nowrap}
 .op span{font-size:14.5px;color:#4a564e}
-.op:has(input:checked){border-color:var(--vino);box-shadow:0 0 0 1px var(--vino),0 12px 26px rgba(91,26,54,.12)}
+.op:has(input:checked){border-color:var(--vino);box-shadow:0 0 0 1px var(--vino),0 12px 26px rgba(139,30,63,.12)}
 .op:has(input:checked)::after{content:"";position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--vino)}
 .op:has(input:focus-visible){outline:2px solid var(--vino);outline-offset:2px}
 .sumar{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 18px;border-radius:18px;border:1px dashed #cbbfd9;background:#faf7fd;cursor:pointer}
@@ -140,6 +140,17 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:
 .sumar b{font-weight:500}
 .sumar small{display:block;color:#4a564e;font-size:14px}
 .sumar:has(input:checked){border-style:solid;border-color:var(--lila);background:#f1e9f9}
+.op s{color:#8a8377;margin-right:4px}
+.op .off{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--vino);color:#fff;font-size:11.5px;font-weight:500;letter-spacing:.04em}
+.promo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-20px 0 34px;padding:12px 18px;border-radius:16px;background:#f1e9f9;border:1px solid #dccbef;color:#3b2a4d;font-size:15px}
+.promo b{font-weight:500;color:var(--vino)}
+.cupon{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.cupon label{flex:1;min-width:180px}
+.cupon input{text-transform:uppercase}
+.cupon .btn{min-height:50px;background:var(--bosque);color:var(--crema);padding:0 22px}
+.cmsg{grid-column:1/-1;margin:-4px 0 0;font-size:14.5px;min-height:1em}
+.cmsg.ok{color:#1f6b45}.cmsg.mal{color:#a3203f}
+.resumen .row.dsc span{color:var(--lila)!important}
 .cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .cal-h strong{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;font-size:21px;text-transform:capitalize}
 .nav-b{width:44px;height:44px;border-radius:50%;border:1px solid #d3cabd;background:#fff;cursor:pointer;font-size:18px;color:var(--bosque)}
@@ -161,7 +172,7 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:
 .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .campos label{display:grid;gap:6px;font-size:14px;letter-spacing:.03em;color:#2f3a33;font-weight:500}
 .campos input,.campos textarea{min-height:50px;border:1px solid #e2d9cc;border-radius:14px;padding:12px 14px;background:#fff;width:100%;color:var(--bosque)}
-.campos input:focus,.campos textarea:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 3px rgba(91,26,54,.12)}
+.campos input:focus,.campos textarea:focus{border-color:var(--vino);outline:none;box-shadow:0 0 0 3px rgba(139,30,63,.12)}
 .campos .full{grid-column:1/-1}
 .campos textarea{min-height:76px;resize:vertical}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -196,6 +207,7 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:
         <h2>Reservá <span class="it">tu turno</span></h2>
         <p>Elegís técnica, día y horario. Te llevamos a WhatsApp para abonar la seña y confirmar.</p>
       </div>
+      <p class="promo" id="promoBar" hidden></p>
       <form class="der" id="form" novalidate>
         <div class="pasos">
           <div class="paso" id="p1">
@@ -225,6 +237,8 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:
               <label>Nombre y apellido<input id="nombre" autocomplete="name" required></label>
               <label>WhatsApp<input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="261 555 1234" required></label>
               <label class="full">Algo que debamos saber (opcional)<textarea id="nota" maxlength="300" placeholder="Diseño o color que te gusta, si es para un evento…"></textarea></label>
+              <div class="cupon"><label>Cupón de descuento (opcional)<input id="cupon" autocomplete="off" maxlength="20" placeholder="Ej: MERLOT10"></label><button class="btn" type="button" id="aplicarCupon">APLICAR</button></div>
+              <p class="cmsg" id="cuponMsg" role="status"></p>
               <div class="hp" aria-hidden="true"><label>Web<input id="web" tabindex="-1" autocomplete="off"></label></div>
             </div>
           </div>
@@ -261,7 +275,7 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:
 .tarjeta .k{margin:0 0 4px;font-size:11.5px;letter-spacing:.24em;color:var(--vino)}
 .tarjeta .v{margin:0 0 16px;font-size:16.5px}
 .tarjeta .v:last-child{margin-bottom:0}
-.tarjeta a{text-decoration:underline;text-decoration-color:rgba(91,26,54,.35);text-underline-offset:4px}
+.tarjeta a{text-decoration:underline;text-decoration-color:rgba(139,30,63,.35);text-underline-offset:4px}
 @media(max-width:860px){.vis .escena{flex-direction:column;min-height:0;gap:0}.tarjeta{position:relative;right:auto;bottom:auto;margin-top:-60px;width:min(380px,92%)}}
 footer .wrap{padding-top:34px;padding-bottom:44px;border-top:1px solid var(--linea);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;letter-spacing:.18em;color:#9fb0a4}
 footer .logo .m{font-size:24px}
@@ -274,7 +288,7 @@ footer .logo .e{font-size:21px}
       <span class="aro" aria-hidden="true"></span>
       <!-- Para poner la foto del local: reemplazá el texto por <img src="local.jpg" alt="El local de Espacio Merlot"> y subí la foto junto a esta página -->
       <div class="foto"><img src="local.jpg" alt="El local de Espacio Merlot"></div>
-            <div class="tarjeta">
+      <div class="tarjeta">
         <h2>Te <span class="it">esperamos</span></h2>
         <p class="k">DÓNDE</p><p class="v"><a href="https://www.google.com/maps/search/?api=1&amp;query=Roque+S%C3%A1enz+Pe%C3%B1a+1660,+Godoy+Cruz,+Mendoza" target="_blank" rel="noopener">Roque Sáenz Peña 1660</a><br>Barrio Bombal, Godoy Cruz</p>
         <p class="k">CUÁNDO</p><p class="v">Lunes a sábados<br>Turnos de 9 a 18&nbsp;hs</p>
@@ -333,6 +347,21 @@ footer .logo .e{font-size:21px}
 .aviso{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:#efe6f5;margin-bottom:14px;font-size:15px}
 .aviso a{color:var(--vino);text-decoration:underline;font-weight:500}
 .turno .acc{margin-top:4px}
+.dform{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end;margin-bottom:22px}
+.dform label{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:#2f3a33}
+.dform input,.dform select{min-height:48px;border:1px solid #d3cabd;border-radius:12px;padding:0 12px;background:#fff;color:var(--bosque);font:inherit;font-size:16px;width:100%}
+.dform .tipo{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.dform .tipo label{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:46px;border:1px solid #d3cabd;border-radius:999px;background:#fff;cursor:pointer;font-weight:400}
+.dform .tipo label:has(input:checked){border-color:var(--vino);box-shadow:0 0 0 1px var(--vino)}
+.dform .tipo input{accent-color:var(--vino);width:18px;height:18px;min-height:0;margin:0;padding:0;flex:none}
+.dform .tipo label{white-space:nowrap}
+#dErr{color:#a3203f;font-weight:500}
+.dform .btn{background:var(--bosque);color:var(--crema)}
+.dc{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #e0d7ca;margin-bottom:10px}
+.dc b{font-weight:500;font-size:17px}
+.dc small{display:block;color:#5d6b61;font-size:14px}
+.pill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;vertical-align:2px}
+.pill.on{background:#d7ecdf;color:#1f5a3a}.pill.pau{background:#ece6dc;color:#6b6152}.pill.ven{background:#f3dbe2;color:#8B1E3F}
 .aerr{color:#a3203f;margin:0 0 10px}
 @media(max-width:860px){.adm{grid-template-columns:1fr}}
 </style>
@@ -351,6 +380,7 @@ footer .logo .e{font-size:21px}
         <button type="button" role="tab" id="tabPen" aria-selected="true">POR CONFIRMAR<span class="n" id="penN" hidden></span></button>
         <button type="button" role="tab" id="tabAg" aria-selected="false">AGENDA</button>
         <button type="button" role="tab" id="tabRec" aria-selected="false">RECORDATORIOS<span class="n" id="recN" hidden></span></button>
+        <button type="button" role="tab" id="tabDsc" aria-selected="false">DESCUENTOS</button>
       </div>
       <div class="apanel" id="vPen">
         <h3 style="font-size:30px;margin-bottom:8px">Turnos por confirmar</h3>
@@ -366,6 +396,24 @@ footer .logo .e{font-size:21px}
         </div>
         <div class="apanel dia" id="aDia"><p class="pmsg">Tocá un día para bloquearlo o ver sus turnos.</p></div>
       </div>
+      <div class="apanel" id="vDsc" hidden>
+        <h3 style="font-size:30px;margin-bottom:8px">Descuentos</h3>
+        <p class="pmsg" style="margin-bottom:18px">Una <b style="font-weight:500">promo</b> se aplica sola a todas las clientas y se muestra en la web. Un <b style="font-weight:500">cupón</b> solo descuenta si la clienta escribe el código al reservar. Si coinciden, se aplica el mayor (no se suman). El descuento es sobre la técnica, no sobre el retirado.</p>
+        <form class="dform" id="dForm" novalidate>
+          <div class="tipo" role="radiogroup" aria-label="Tipo de descuento">
+            <label><input type="radio" name="dtipo" value="promo" checked>Promo para todas</label>
+            <label><input type="radio" name="dtipo" value="cupon">Cupón con código</label>
+          </div>
+          <label id="dCodWrap" hidden>Código<input id="dCodigo" maxlength="20" placeholder="Ej: MERLOT10" style="text-transform:uppercase"></label>
+          <label>Descuento (%)<input id="dPct" type="number" min="1" max="90" step="1" inputmode="numeric" placeholder="Ej: 15"></label>
+          <label>Técnica<select id="dTec"></select></label>
+          <label>Para turnos desde (opcional)<input id="dDesde" type="date"></label>
+          <label>Hasta (opcional)<input id="dHasta" type="date"></label>
+          <button class="btn" type="submit">CREAR DESCUENTO</button>
+          <p class="err" id="dErr" role="alert" style="grid-column:1/-1;margin:0"></p>
+        </form>
+        <div id="dLista"></div>
+      </div>
       <div class="apanel" id="vRec" hidden>
         <h3 style="font-size:30px;margin-bottom:8px">Les toca su service</h3>
         <p class="pmsg" style="margin-bottom:18px" id="recIntro"></p>
@@ -380,7 +428,7 @@ footer .logo .e{font-size:21px}
 /* ================= CONFIGURACIÓN ================= */
 // 1) Pegá acá la URL de la aplicación web de Apps Script (termina en /exec).
 //    Si queda vacía, la página funciona en "modo prueba".
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbysliKUbZ5NWQEZbDzubyaMUQXJWX_JfFwkI7arsewrDcAQcEqLlkkFwaVFzBTm681k/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-INX9Vxc0oViNRfsbJDmBmKLls1FdmUvWPiotSuhNB9JVe1kNTcK6gjVQsj74zhee/exec';
 // 2) Número de WhatsApp de la estética, con código de país y sin espacios ni signos.
 //    Ejemplo Mendoza: 5492615551234  (54 + 9 + 261 + número)
 const WHATSAPP = '5492612709772';
@@ -422,14 +470,25 @@ const waNum = t => { const k = claveTel(t); return k ? '549' + k : ''; };
 
 /* ---------- Modo prueba (sin planilla) ---------- */
 const demo = (() => {
-  let mem = {reservas:[], bloqueos:[], recordados:{}};
+  let mem = {reservas:[], bloqueos:[], recordados:{}, descuentos:[]};
   try { mem = Object.assign(mem, JSON.parse(localStorage.getItem('em_demo2')) || {}); } catch(e) {}
   const save = () => { try { localStorage.setItem('em_demo2', JSON.stringify(mem)); } catch(e) {} };
   const bloques = (a,b) => { const o=[]; for (let m=aMin(a); m<aMin(b); m+=C.intervalo) o.push(deMin(m)); return o; };
   const pinOk = p => { if (p !== '1234') throw new Error('PIN incorrecto (en modo prueba es 1234)'); };
   const mensaje = n => '¡Hola ' + (String(n).trim().split(/\s+/)[0]||'') + '! Ya pasaron 3 semanas desde tu último turno en Espacio Merlot. ¿Querés reservar tu próximo service? Elegí día y horario acá: ' + location.href.split('#')[0];
+  const dscDemo = () => (mem.descuentos ||= []);
+  const revisar = (cod, sid, f) => {
+    const c = dscDemo().find(x => x.codigo === cod);
+    if (!c || !c.activo) throw new Error('Ese cupón no existe o ya no está activo.');
+    if (c.hasta && f > c.hasta) throw new Error('Ese cupón vale para turnos hasta el ' + fCorta(c.hasta) + '.');
+    if (c.desde && f < c.desde) throw new Error('Ese cupón vale para turnos desde el ' + fCorta(c.desde) + '.');
+    if (sid && !aplica(c, sid)) throw new Error('Ese cupón es solo para ' + (C.servicios.find(s => s.id === c.tecnica)?.nombre || '') + '.');
+    return c;
+  };
   return {
+    promos: () => dscDemo().filter(x => !x.codigo && x.activo && (!x.hasta || x.hasta >= hoy())).map(x => ({porcentaje:x.porcentaje, tecnica:x.tecnica, desde:x.desde, hasta:x.hasta})),
     get(p) {
+      if (p.action === 'cupon') { try { const c = revisar(String(p.codigo||'').trim().toUpperCase(), p.servicio, p.fecha || hoy()); return {ok:true, codigo:c.codigo, porcentaje:c.porcentaje, tecnica:c.tecnica}; } catch (e) { return {ok:false, error:e.message}; } }
       const oc = {};
       mem.reservas.filter(r => r.fecha>=p.desde && r.fecha<=p.hasta && activa(r)).forEach(r => {
         const d = oc[r.fecha] ||= {}; bloques(r.hora, r.termina).forEach(b => d[b] = (d[b]||0)+1);
@@ -445,9 +504,14 @@ const demo = (() => {
           const n = mem.reservas.filter(r => r.fecha === d.fecha && r.hora === d.hora && activa(r)).length;
           if (n >= C.capacidad) throw new Error('Ese horario se acaba de ocupar. Elegí otro, por favor.');
           const id = 'EM-' + fCorta(d.fecha).replace('/','') + '-' + Math.floor(1000 + Math.random()*9000);
-          const total = s.precio + (d.retiro ? C.retiro.precio : 0);
-          mem.reservas.push({id, creada:new Date().toLocaleString('es-AR',{timeZone:ZONA,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}), fecha:d.fecha, hora:d.hora, termina, servicio:s.nombre, retiro:d.retiro?'Sí':'No', total, nombre:d.nombre, tel:d.telefono, nota:d.nota, estado:'Pendiente de seña'});
-          save(); return {ok:true, id, total, termina};
+          let best = {pct:0, txt:'', c:null};
+          dscDemo().filter(x => !x.codigo && x.activo && vigente(x, d.fecha) && aplica(x, s.id)).forEach(x => { if (x.porcentaje > best.pct) best = {pct:x.porcentaje, txt:'Promo ' + x.porcentaje + '%', c:null}; });
+          if (d.cupon) { const c = revisar(String(d.cupon).trim().toUpperCase(), s.id, d.fecha); if (c.porcentaje > best.pct) best = {pct:c.porcentaje, txt:'Cupón ' + c.codigo + ' ' + c.porcentaje + '%', c}; }
+          if (best.c) best.c.usos = (best.c.usos || 0) + 1;
+          const rb = Math.round(s.precio * best.pct / 100);
+          const total = s.precio - rb + (d.retiro ? C.retiro.precio : 0);
+          mem.reservas.push({descuento:best.txt, id, creada:new Date().toLocaleString('es-AR',{timeZone:ZONA,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}), fecha:d.fecha, hora:d.hora, termina, servicio:s.nombre, retiro:d.retiro?'Sí':'No', total, nombre:d.nombre, tel:d.telefono, nota:d.nota, estado:'Pendiente de seña'});
+          save(); return {ok:true, id, total, termina, descuento:best.txt, rebaja:rb};
         }
         pinOk(d.pin);
         if (d.action === 'admin_login') return {ok:true};
@@ -465,6 +529,17 @@ const demo = (() => {
           return {ok:true, lista, dias:C.diasService};
         }
         if (d.action === 'admin_recordado') { mem.recordados[d.clave] = hoy(); save(); return {ok:true}; }
+        if (d.action === 'admin_descuentos') return {ok:true, servicios:C.servicios.map(s => ({id:s.id, nombre:s.nombre})), lista: dscDemo().slice().reverse().map(x => ({...x, tecnicaNombre: x.tecnica === 'todas' ? 'todas las técnicas' : (C.servicios.find(s => s.id === x.tecnica)?.nombre || ''), vencido: !!(x.hasta && x.hasta < hoy())}))};
+        if (d.action === 'admin_descuento_guardar') {
+          const pct = Math.round(Number(d.porcentaje)); if (!(pct >= 1 && pct <= 90)) throw new Error('El porcentaje tiene que ser entre 1 y 90.');
+          const codigo = String(d.codigo || '').trim().toUpperCase();
+          if (codigo && !/^[A-Z0-9]{3,20}$/.test(codigo)) throw new Error('El código va sin espacios ni símbolos, de 3 a 20 letras o números.');
+          if (d.desde && d.hasta && d.hasta < d.desde) throw new Error('La fecha "hasta" es anterior a "desde".');
+          if (codigo && dscDemo().some(x => x.codigo === codigo)) throw new Error('Ya existe un cupón con ese código.');
+          dscDemo().push({id:'DS-' + Date.now(), codigo, porcentaje:pct, tecnica:d.tecnica || 'todas', desde:d.desde || '', hasta:d.hasta || '', activo:true, usos:0}); save(); return {ok:true};
+        }
+        if (d.action === 'admin_descuento_estado') { const x = dscDemo().find(y => y.id === d.id); if (x) x.activo = !!d.activo; save(); return {ok:true}; }
+        if (d.action === 'admin_descuento_borrar') { mem.descuentos = dscDemo().filter(y => y.id !== d.id); save(); return {ok:true}; }
         if (d.action === 'admin_pendientes') return {ok:true, lista: mem.reservas.filter(r => r.estado === 'Pendiente de seña' && r.fecha >= hoy()).sort((a,b) => (a.fecha+a.hora).localeCompare(b.fecha+b.hora))};
         throw new Error('Acción desconocida');
       } catch (e) { return {ok:false, error:e.message}; }
@@ -484,14 +559,25 @@ async function apiPost(body) {
 }
 
 /* ---------- Turnero ---------- */
-const S = {serv:null, retiro:false, fecha:null, hora:null, vista:null};
+const S = {serv:null, retiro:false, fecha:null, hora:null, vista:null, cupon:null};
+/* Descuentos */
+const aplica = (x, sid) => x.tecnica === 'todas' || x.tecnica === sid;
+const vigente = (x, f) => (!x.desde || f >= x.desde) && (!x.hasta || f <= x.hasta);
+const promoPara = (sid, f) => (C.promos || []).filter(x => aplica(x, sid) && (f ? vigente(x, f) : (!x.hasta || x.hasta >= hoy()))).reduce((m, x) => x.porcentaje > m ? x.porcentaje : m, 0);
+function descuentoActual() {
+  if (!S.serv) return {pct:0, txt:''};
+  const p = promoPara(S.serv, S.fecha), c = S.cupon && aplica(S.cupon, S.serv) ? S.cupon.porcentaje : 0;
+  if (!p && !c) return {pct:0, txt:''};
+  return c > p ? {pct:c, txt:'Cupón ' + S.cupon.codigo + ' ' + c + '%'} : {pct:p, txt:'Promo ' + p + '%'};
+}
+const rebaja = () => Math.round((servActual()?.precio || 0) * descuentoActual().pct / 100);
 const disp = {};
 const mesesCargados = {};
 const primerDia = () => { const h = hoy(); return h > C.apertura ? h : C.apertura; };
 const ultimoDia = () => sumDias(hoy(), C.diasAdelante);
 const servActual = () => C.servicios.find(s => s.id === S.serv);
 const duracion = () => (servActual()?.minutos || C.intervalo) + (S.retiro ? C.retiro.minutos : 0);
-const total = () => (servActual()?.precio || 0) + (S.retiro ? C.retiro.precio : 0);
+const total = () => (servActual()?.precio || 0) - rebaja() + (S.retiro ? C.retiro.precio : 0);
 
 function cargarMes(y, m) {
   const k = y + '-' + pad(m+1);
@@ -522,7 +608,8 @@ function horarios(f) {
 }
 
 function renderServicios() {
-  $('servs').innerHTML = C.servicios.map(s => `<label class="op"><input type="radio" name="serv" value="${esc(s.id)}" ${S.serv===s.id?'checked':''}><b>${esc(s.corto || s.nombre)}</b><span>${pesos(s.precio)}</span></label>`).join('');
+  $('servs').innerHTML = C.servicios.map(s => { const p = promoPara(s.id, null); return `<label class="op"><input type="radio" name="serv" value="${esc(s.id)}" ${S.serv===s.id?'checked':''}><b>${esc(s.corto || s.nombre)}</b><span>${p ? `<s>${pesos(s.precio)}</s>${pesos(s.precio - Math.round(s.precio*p/100))}<span class="off">−${p}%</span>` : pesos(s.precio)}</span></label>`; }).join('');
+  renderPromoBar();
   $('retPr').textContent = '+' + pesos(C.retiro.precio);
   $('retiro').checked = S.retiro;
 }
@@ -561,13 +648,21 @@ function renderHoras() {
   msg.textContent = hs.length ? cap(fLinda(S.fecha)) : 'No quedan horarios ese día. Probá con otro.';
 }
 
+function renderPromoBar() {
+  const ps = (C.promos || []).filter(x => !x.hasta || x.hasta >= hoy());
+  const bar = $('promoBar'); bar.hidden = !ps.length;
+  const nom = id => id === 'todas' ? 'todas las técnicas' : (C.servicios.find(s => s.id === id)?.nombre || '');
+  bar.innerHTML = ps.map(x => `<span><b>Promo ${x.porcentaje}% off</b> en ${esc(nom(x.tecnica))}${x.desde && x.desde > hoy() ? ' desde el ' + fCorta(x.desde) : ''}${x.hasta ? ' hasta el ' + fCorta(x.hasta) : ''}</span>`).join('<span aria-hidden="true">·</span>');
+}
 function renderResumen() {
   const s = servActual(), r = $('resumen');
   const listo = !!(s && S.fecha && S.hora);
   $('enviar').disabled = !listo;
   if (!s) { r.innerHTML = '<p class="vacio">Elegí tu técnica, el día y el horario.<br>Acá vas a ver el resumen.</p>'; return; }
   const fila = (k, v) => `<div class="row"><span>${k}</span><span>${v}</span></div>`;
-  r.innerHTML = fila('Técnica', esc(s.nombre)) +
+  const dsc = descuentoActual();
+  r.innerHTML = fila('Técnica', esc(s.nombre) + ' · ' + pesos(s.precio)) +
+    (dsc.pct ? `<div class="row dsc"><span>Descuento ${dsc.pct}%</span><span>−${pesos(rebaja())}</span></div>` : '') +
     (S.retiro ? fila('Retirado', pesos(C.retiro.precio)) : '') +
     fila('Día', S.fecha ? cap(fLinda(S.fecha)) : '—') +
     fila('Horario', S.hora ? S.hora + ' hs' : '—') +
@@ -576,13 +671,33 @@ function renderResumen() {
 function renderPasos() { $('p2').classList.toggle('off', !S.serv); $('p3').classList.toggle('off', !S.fecha); $('p4').classList.toggle('off', !S.hora); }
 function render() { renderPasos(); renderCal(); renderHoras(); renderResumen(); }
 
-$('servs').addEventListener('change', e => { S.serv = e.target.value; render(); });
+$('servs').addEventListener('change', e => { S.serv = e.target.value; revalidarCupon(); render(); });
+async function aplicarCupon(silencioso) {
+  const cod = $('cupon').value.trim().toUpperCase(), msg = $('cuponMsg');
+  if (!cod) { S.cupon = null; msg.textContent = ''; renderResumen(); return; }
+  if (!S.serv) { msg.className = 'cmsg mal'; msg.textContent = 'Primero elegí la técnica.'; return; }
+  try {
+    const r = await apiGet({action:'cupon', codigo:cod, servicio:S.serv, fecha:S.fecha || ''});
+    if (!r.ok) throw new Error(r.error || 'Cupón inválido');
+    S.cupon = {codigo:r.codigo, porcentaje:r.porcentaje, tecnica:r.tecnica};
+    const p = promoPara(S.serv, S.fecha);
+    msg.className = 'cmsg ok';
+    msg.textContent = p >= r.porcentaje ? `Cupón válido, pero ya tenés una promo del ${p}% que es mejor: se aplica esa.` : `Cupón aplicado: ${r.porcentaje}% de descuento.`;
+  } catch (x) {
+    S.cupon = null;
+    if (!silencioso || cod) { msg.className = 'cmsg mal'; msg.textContent = x.message === 'Failed to fetch' ? 'Sin conexión. Probá de nuevo.' : x.message; }
+  }
+  renderResumen();
+}
+const revalidarCupon = () => { if (S.cupon || $('cupon').value.trim()) aplicarCupon(true); };
+$('aplicarCupon').addEventListener('click', () => aplicarCupon(false));
+$('cupon').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aplicarCupon(false); } });
 $('retiro').addEventListener('change', e => { S.retiro = e.target.checked; render(); });
 $('prev').addEventListener('click', () => { let [y,m] = S.vista; if (--m < 0) { m = 11; y--; } S.vista = [y,m]; renderCal(); });
 $('next').addEventListener('click', () => { let [y,m] = S.vista; if (++m > 11) { m = 0; y++; } S.vista = [y,m]; renderCal(); });
 $('cal').addEventListener('click', e => {
   const b = e.target.closest('button[data-f]'); if (!b || b.disabled) return;
-  S.fecha = b.dataset.f; S.hora = null; render();
+  S.fecha = b.dataset.f; S.hora = null; revalidarCupon(); render();
   if (innerWidth < 860) $('p3').scrollIntoView({behavior:'smooth', block:'center'});
 });
 $('horas').addEventListener('click', e => {
@@ -596,8 +711,9 @@ function linkWhatsApp(r) {
   const txt = ['¡Hola Espacio Merlot! Acabo de reservar un turno por la web y quiero abonar la seña.', '',
     '• Técnica: ' + s.nombre + (S.retiro ? ' + retirado de servicio' : ''),
     '• Día: ' + fLinda(S.fecha) + ' (' + fCorta(S.fecha) + ')', '• Horario: ' + S.hora + ' hs',
+    r.descuento ? '• Descuento: ' + r.descuento : null,
     '• Total: ' + pesos(r.total ?? total()), '• Nombre: ' + $('nombre').value.trim(), '• N° de reserva: ' + r.id, '',
-    '¿Me pasan los datos para la seña? ¡Gracias!'].join('\n');
+    '¿Me pasan los datos para la seña? ¡Gracias!'].filter(x => x !== null).join('\n');
   return 'https://wa.me/' + (WHATSAPP ? WHATSAPP.replace(/\D/g,'') : '') + '?text=' + encodeURIComponent(txt);
 }
 
@@ -610,7 +726,7 @@ $('form').addEventListener('submit', async e => {
   if (tel.replace(/\D/g,'').length < 8) { err.textContent = 'Revisá tu número de WhatsApp.'; $('tel').focus(); return; }
   const btn = $('enviar'); btn.disabled = true; btn.textContent = 'RESERVANDO…';
   try {
-    const r = await apiPost({action:'reservar', servicio:S.serv, retiro:S.retiro, fecha:S.fecha, hora:S.hora, nombre, telefono:tel, nota:$('nota').value.trim(), web:$('web').value});
+    const r = await apiPost({action:'reservar', servicio:S.serv, retiro:S.retiro, fecha:S.fecha, hora:S.hora, nombre, telefono:tel, nota:$('nota').value.trim(), cupon:(S.cupon?.codigo || $('cupon').value.trim()), web:$('web').value});
     if (!r.ok) throw new Error(r.error || 'No pudimos reservar.');
     const url = linkWhatsApp(r);
     $('okWa').href = url;
@@ -625,7 +741,8 @@ $('form').addEventListener('submit', async e => {
   } finally { btn.textContent = 'CONTINUAR POR WHATSAPP'; renderResumen(); }
 });
 $('otro').addEventListener('click', () => {
-  Object.assign(S, {serv:null, retiro:false, fecha:null, hora:null, vista:null});
+  Object.assign(S, {serv:null, retiro:false, fecha:null, hora:null, vista:null, cupon:null});
+  $('cuponMsg').textContent = '';
   $('form').reset(); $('form').style.display = ''; $('izq').style.display = ''; $('ok').style.display = 'none';
   renderServicios(); render();
 });
@@ -639,6 +756,7 @@ function rutas() {
   $('sitio').style.display = adm ? 'none' : '';
   $('admin').style.display = adm ? 'block' : 'none';
   if (adm) { scrollTo(0,0); if (A.pin) entrar(A.pin, true); }
+  else refrescarPromos();
 }
 async function entrar(pin, silencioso) {
   $('loginErr').textContent = '';
@@ -655,14 +773,51 @@ async function entrar(pin, silencioso) {
   }
 }
 function tab(cual) {
-  [['pen','tabPen','vPen'],['ag','tabAg','vAg'],['rec','tabRec','vRec']].forEach(([k,t,v]) => { $(t).setAttribute('aria-selected', k === cual); $(v).hidden = k !== cual; });
+  [['pen','tabPen','vPen'],['ag','tabAg','vAg'],['rec','tabRec','vRec'],['dsc','tabDsc','vDsc']].forEach(([k,t,v]) => { $(t).setAttribute('aria-selected', k === cual); $(v).hidden = k !== cual; });
   if (cual === 'rec') cargarRecordatorios();
   if (cual === 'pen') cargarPendientes();
   if (cual === 'ag') cargarAdmin();
+  if (cual === 'dsc') cargarDescuentos();
 }
 $('tabPen').addEventListener('click', () => tab('pen'));
 $('tabAg').addEventListener('click', () => tab('ag'));
 $('tabRec').addEventListener('click', () => tab('rec'));
+$('tabDsc').addEventListener('click', () => tab('dsc'));
+
+/* Descuentos */
+async function cargarDescuentos() {
+  try {
+    const r = await apiPost({action:'admin_descuentos', pin:A.pin});
+    if (!r.ok) throw new Error(r.error);
+    if (!$('dTec').options.length) $('dTec').innerHTML = '<option value="todas">Todas las técnicas</option>' + r.servicios.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)}</option>`).join('');
+    $('dLista').innerHTML = r.lista.length ? r.lista.map(x => {
+      const est = x.vencido ? '<span class="pill ven">Vencido</span>' : x.activo ? '<span class="pill on">Activo</span>' : '<span class="pill pau">Pausado</span>';
+      const fechas = [x.desde ? 'desde ' + fCorta(x.desde) : '', x.hasta ? 'hasta ' + fCorta(x.hasta) : 'sin vencimiento'].filter(Boolean).join(' ');
+      return `<div class="dc"><div><b>${x.codigo ? 'Cupón ' + esc(x.codigo) : 'Promo'} · ${esc(x.porcentaje)}%</b>${est}<small>${esc(x.tecnicaNombre)} · ${esc(fechas)}${x.codigo ? ' · usado ' + esc(x.usos) + (x.usos == 1 ? ' vez' : ' veces') : ''}</small></div><div class="acc" data-dsc="${esc(x.id)}"><button type="button" class="btn b-no" data-d="${x.activo ? 'pausar' : 'activar'}">${x.activo ? 'PAUSAR' : 'ACTIVAR'}</button><button type="button" class="btn b-no" data-d="borrar">BORRAR</button></div></div>`;
+    }).join('') : '<p class="pmsg">Todavía no hay descuentos. Creá el primero con el formulario de arriba.</p>';
+  } catch (e) { $('dLista').innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
+}
+document.querySelectorAll('input[name=dtipo]').forEach(i => i.addEventListener('change', () => { $('dCodWrap').hidden = document.querySelector('input[name=dtipo]:checked').value !== 'cupon'; }));
+$('dForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('dErr').textContent = '';
+  const cupon = document.querySelector('input[name=dtipo]:checked').value === 'cupon';
+  const body = {action:'admin_descuento_guardar', pin:A.pin, codigo: cupon ? $('dCodigo').value.trim() : '', porcentaje:$('dPct').value, tecnica:$('dTec').value, desde:$('dDesde').value, hasta:$('dHasta').value};
+  if (cupon && !body.codigo) { $('dErr').textContent = 'Escribí el código del cupón.'; return; }
+  const r = await apiPost(body);
+  if (!r.ok) { $('dErr').textContent = r.error; return; }
+  $('dCodigo').value = ''; $('dPct').value = ''; $('dDesde').value = ''; $('dHasta').value = '';
+  cargarDescuentos();
+});
+$('dLista').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  const box = b.closest('.acc'), id = box.dataset.dsc;
+  if (b.dataset.d === 'borrar') { box.dataset.prev = box.innerHTML; box.innerHTML = '<span class="seguro">¿Borrar?</span><button type="button" class="btn b-si" data-d="siborrar">SÍ, BORRAR</button><button type="button" class="btn b-no" data-d="no">NO</button>'; return; }
+  if (b.dataset.d === 'no') { box.innerHTML = box.dataset.prev; return; }
+  box.querySelectorAll('button').forEach(x => x.disabled = true);
+  const r = b.dataset.d === 'siborrar' ? await apiPost({action:'admin_descuento_borrar', pin:A.pin, id}) : await apiPost({action:'admin_descuento_estado', pin:A.pin, id, activo: b.dataset.d === 'activar'});
+  if (!r.ok) { $('dErr').textContent = r.error; }
+  cargarDescuentos();
+});
 
 /* Por confirmar */
 const waAviso = (r, txt) => 'https://wa.me/' + waNum(r.tel) + '?text=' + encodeURIComponent(txt);
@@ -678,7 +833,7 @@ async function cargarPendientes() {
     let h = '', dia = '';
     r.lista.forEach(x => {
       if (x.fecha !== dia) { dia = x.fecha; h += `<p class="pdia">${fLinda(x.fecha).toUpperCase()}</p>`; }
-      h += `<div class="pc" data-id="${esc(x.id)}"><div class="q"><b>${esc(x.hora)} hs · ${esc(x.nombre)}</b><small>${esc(x.servicio)}${x.retiro==='Sí'?' + retirado':''} · ${pesos(x.total)} · <a href="https://wa.me/${esc(waNum(x.tel))}" target="_blank" rel="noopener">${esc(x.tel)}</a></small>${x.creada?`<small>Reservó el ${esc(x.creada)}</small>`:''}${x.nota?`<small>“${esc(x.nota)}”</small>`:''}</div>${botones(x.id)}</div>`;
+      h += `<div class="pc" data-id="${esc(x.id)}"><div class="q"><b>${esc(x.hora)} hs · ${esc(x.nombre)}</b><small>${esc(x.servicio)}${x.retiro==='Sí'?' + retirado':''} · ${pesos(x.total)}${x.descuento?' ('+esc(x.descuento)+')':''} · <a href="https://wa.me/${esc(waNum(x.tel))}" target="_blank" rel="noopener">${esc(x.tel)}</a></small>${x.creada?`<small>Reservó el ${esc(x.creada)}</small>`:''}${x.nota?`<small>“${esc(x.nota)}”</small>`:''}</div>${botones(x.id)}</div>`;
     });
     $('penLista').innerHTML = h || '<p class="pmsg">No hay turnos esperando seña. ✓</p>';
   } catch (e) { $('penLista').innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
@@ -740,7 +895,7 @@ function renderDia() {
   if (b) h += `<p class="pmsg" style="margin-bottom:10px">Cerrado: ${esc(b.motivo)}</p><div class="blqbox"><button class="btn" type="button" id="desbloq">HABILITAR DÍA</button></div>`;
   else if (!C.diasLaborales.includes(dParse(f).getDay())) h += '<p class="pmsg" style="margin-bottom:18px">Domingo: no se trabaja.</p>';
   else h += `<div class="blqbox"><input id="motivo" placeholder="Motivo (ej. feriado)" maxlength="80" aria-label="Motivo"><button class="btn" type="button" id="bloq">CERRAR DÍA</button></div>` + (rs.some(activa) ? '<p class="pmsg" style="margin:-8px 0 16px">Ojo: este día ya tiene turnos. Si lo cerrás, avisales.</p>' : '');
-  h += rs.length ? rs.map(r => `<div class="turno ${activa(r)?'':'apagado'}"><div class="t1"><b>${esc(r.hora)} · ${esc(r.nombre)}</b><span>${pesos(r.total)}</span></div><small>${esc(r.servicio)}${r.retiro==='Sí'?' + retirado':''} · ${esc(r.id)}</small>${r.nota?`<small>“${esc(r.nota)}”</small>`:''}<small><a href="https://wa.me/${esc(waNum(r.tel))}" target="_blank" rel="noopener">WhatsApp ${esc(r.tel)}</a></small><select data-id="${esc(r.id)}" aria-label="Estado del turno">${A.datos.estados.map(s => `<option ${s===r.estado?'selected':''}>${esc(s)}</option>`).join('')}</select>${r.estado==='Pendiente de seña' ? botones(r.id) : r.estado==='Confirmada' ? botones(r.id, false) : ''}</div>`).join('') : '<p class="pmsg">Sin turnos este día.</p>';
+  h += rs.length ? rs.map(r => `<div class="turno ${activa(r)?'':'apagado'}"><div class="t1"><b>${esc(r.hora)} · ${esc(r.nombre)}</b><span>${pesos(r.total)}</span></div><small>${esc(r.servicio)}${r.retiro==='Sí'?' + retirado':''}${r.descuento?' · '+esc(r.descuento):''} · ${esc(r.id)}</small>${r.nota?`<small>“${esc(r.nota)}”</small>`:''}<small><a href="https://wa.me/${esc(waNum(r.tel))}" target="_blank" rel="noopener">WhatsApp ${esc(r.tel)}</a></small><select data-id="${esc(r.id)}" aria-label="Estado del turno">${A.datos.estados.map(s => `<option ${s===r.estado?'selected':''}>${esc(s)}</option>`).join('')}</select>${r.estado==='Pendiente de seña' ? botones(r.id) : r.estado==='Confirmada' ? botones(r.id, false) : ''}</div>`).join('') : '<p class="pmsg">Sin turnos este día.</p>';
   box.innerHTML = (A.aviso || '') + h;
 }
 const aErr = m => $('aDia').insertAdjacentHTML('afterbegin', `<p class="aerr">${esc(m)}</p>`);
@@ -776,10 +931,18 @@ $('aDia').addEventListener('change', async e => {
 });
 addEventListener('hashchange', rutas);
 
+async function refrescarPromos() {
+  try {
+    if (DEMO) C.promos = demo.promos();
+    else { const r = await apiGet({action:'config'}); if (r.ok) C = {...C, ...r}; }
+  } catch (e) {}
+  renderServicios(); renderResumen();
+}
 /* ---------- Arranque ---------- */
 async function start(prev) {
   if (DEMO) $('demo').style.display = 'block';
   if (!DEMO) { try { const r = await apiGet({action:'config'}); if (r.ok) C = {...C, ...r}; } catch (e) {} }
+  else C.promos = demo.promos();
   if (prev && prev.S) Object.assign(S, prev.S, {vista:null});
   renderServicios(); render(); rutas();
 }
