@@ -39,7 +39,7 @@ nav.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:
 .links{display:flex;gap:28px;align-items:center;font-size:13px;letter-spacing:.2em;flex-wrap:wrap}
 .links .btn{min-height:42px;padding:0 22px}
 </style>
-<div class="demo" id="demo"><b>Modo prueba:</b> las reservas se guardan solo en este navegador hasta conectar la planilla. Panel: agregá <b>#admin</b> a la dirección (PIN de prueba 1234).</div>
+<div class="demo" id="demo"><b>Modo prueba:</b> las reservas se guardan solo en este navegador hasta conectar la planilla. Panel: agregá <b>#admin</b> a la dirección (PIN de prueba 1234). Equipo: <b>#equipo</b> con el PIN que le pongas en el panel.</div>
 <nav class="top" id="nav">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="Espacio Merlot"><span class="m" aria-hidden="true">MERLOT</span><span class="e" aria-hidden="true">Espacio</span></a>
@@ -363,12 +363,60 @@ footer .logo .e{font-size:21px}
 .pill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:500;vertical-align:2px}
 .pill.on{background:#d7ecdf;color:#1f5a3a}.pill.pau{background:#ece6dc;color:#6b6152}.pill.ven{background:#f3dbe2;color:#8B1E3F}
 .aerr{color:#a3203f;margin:0 0 10px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0 8px}
+.kpi{background:#fff;border:1px solid #e0d7ca;border-radius:16px;padding:14px 16px}
+.kpi small{display:block;font-size:11.5px;letter-spacing:.14em;color:#5d6b61;font-weight:500}
+.kpi b{font-family:Italiana,Didot,Georgia,serif;font-weight:400;font-size:30px;color:var(--bosque);line-height:1.2}
+.twrap{overflow-x:auto;margin:0 0 8px}
+.tabla{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:14px;overflow:hidden}
+.tabla th{text-align:left;font-weight:500;font-size:11.5px;letter-spacing:.12em;color:#5d6b61;padding:10px 12px;border-bottom:1px solid #e0d7ca;white-space:nowrap}
+.tabla td{padding:10px 12px;border-bottom:1px solid #efe8dd}
+.tabla .n{text-align:right;white-space:nowrap}
+.h4{font-size:12px;letter-spacing:.22em;color:var(--vino);margin:24px 0 10px;font-weight:500}
+.periodo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.periodo input{min-height:42px;border:1px solid #d3cabd;border-radius:12px;padding:0 10px;background:#fff;color:var(--bosque)}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #d3cabd;background:#fff;color:var(--bosque);cursor:pointer;font-size:13px;letter-spacing:.08em}
+.chip[aria-pressed=true]{background:var(--bosque);color:var(--crema);border-color:var(--bosque)}
+.ped{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:16px;background:#fff;border:1px solid #e0d7ca;margin-bottom:10px}
+.ped .foto{width:92px;height:92px;border-radius:12px;background:#efe8dd;display:grid;place-items:center;overflow:hidden;font-size:12px;color:#8a8377;text-align:center}
+.ped .foto img{width:100%;height:100%;object-fit:cover}
+.ped b{font-weight:500;font-size:17px}
+.ped small{display:block;color:#5d6b61;font-size:14px}
+.ped .acc{margin-top:8px}
+.inl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:100%}
+.inl input{min-height:44px;border:1px solid #d3cabd;border-radius:12px;padding:0 12px;background:#fff;color:var(--bosque);width:150px}
+.asig{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#5d6b61}
+.usos{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.usos label{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #d3cabd;border-radius:999px;background:#fff;cursor:pointer;font-size:15px;color:var(--bosque)}
+.usos label:has(input:checked){border-color:var(--bosque);background:#e3eee6}
+.usos input{accent-color:var(--bosque);width:18px;height:18px;margin:0;flex:none}
+.ucat{font-size:11.5px;letter-spacing:.16em;color:#5d6b61;margin:8px 0 0;width:100%;font-weight:500}
+.okm{color:#1f6b45;font-weight:500;margin:0}
+.fotoprev{max-width:180px;border-radius:14px;display:block;margin-top:8px}
+.pill.sena{background:#f3dbe2;color:#8B1E3F}
+.rec .btn.hecho{background:#e3eee6;color:#1f5a3a}
+.dform textarea{min-height:84px;border:1px solid #d3cabd;border-radius:12px;padding:10px 12px;background:#fff;color:var(--bosque);font:inherit;font-size:16px;width:100%}
+.dform .full{grid-column:1/-1}
+.dform input[type=file]{min-height:0;padding:10px;border-style:dashed}
+.nota{font-size:14px;color:#5d6b61;margin:-8px 0 14px}
+#equipo{display:none;padding:50px 0 90px;min-height:80vh}
+#equipo h2{font-size:clamp(38px,5vw,56px);margin-bottom:8px}
+#equipo .sub{color:var(--suave);margin:0 0 26px}
+.salir{margin-left:auto}
+.hrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid #e6ddd0}
+.hrow b{font-weight:500;min-width:52px}
+.hrow small{flex:1;color:#5d6b61;font-size:13.5px;line-height:1.3}
+.hrow.lim b{color:var(--vino)}
+.hrow select{flex:none;width:150px;min-height:42px;border:1px solid #d3cabd;border-radius:12px;padding:0 10px;background:#fff;color:var(--bosque);font-size:15px}
+.fijos{margin-top:18px;border-top:1px solid #e0d7ca;padding-top:16px}
+.fijos .chip.dia{min-height:38px;padding:0 13px}
 @media(max-width:860px){.adm{grid-template-columns:1fr}}
 </style>
 <section id="admin">
   <div class="wrap">
     <h2>Panel de <span class="it" style="color:var(--lila)">administración</span></h2>
-    <p class="sub">Señas por confirmar, agenda, días cerrados y recordatorios. <a href="#inicio">Volver a la web</a></p>
+    <p class="sub">Señas, agenda, recordatorios, equipo, stock y rentabilidad. <a href="#inicio">Volver a la web</a></p>
     <form class="apanel login" id="login">
       <label class="lbl" for="pin" style="margin:0">PIN</label>
       <input id="pin" type="password" autocomplete="current-password" required>
@@ -379,7 +427,11 @@ footer .logo .e{font-size:21px}
       <div class="tabs" role="tablist">
         <button type="button" role="tab" id="tabPen" aria-selected="true">POR CONFIRMAR<span class="n" id="penN" hidden></span></button>
         <button type="button" role="tab" id="tabAg" aria-selected="false">AGENDA</button>
+        <button type="button" role="tab" id="tabAvi" aria-selected="false">MAÑANA<span class="n" id="aviN" hidden></span></button>
         <button type="button" role="tab" id="tabRec" aria-selected="false">RECORDATORIOS<span class="n" id="recN" hidden></span></button>
+        <button type="button" role="tab" id="tabEq" aria-selected="false">EQUIPO</button>
+        <button type="button" role="tab" id="tabSt" aria-selected="false">STOCK<span class="n" id="stN" hidden></span></button>
+        <button type="button" role="tab" id="tabRent" aria-selected="false">RENTABILIDAD</button>
         <button type="button" role="tab" id="tabDsc" aria-selected="false">DESCUENTOS</button>
       </div>
       <div class="apanel" id="vPen">
@@ -393,8 +445,69 @@ footer .logo .e{font-size:21px}
           <div class="cal-h"><button type="button" class="nav-b" id="aPrev" aria-label="Mes anterior">‹</button><strong id="aMes"></strong><button type="button" class="nav-b" id="aNext" aria-label="Mes siguiente">›</button></div>
           <div class="cal" id="aCal"></div>
           <p class="msg">El número indica turnos activos. Los días rayados están cerrados.</p>
+          <div class="fijos">
+            <button type="button" class="chip" id="fijBtn" aria-expanded="false">HORARIOS FIJOS DE LA SEMANA</button>
+            <div id="fijBox" hidden>
+              <p class="nota" style="margin:12px 0 4px">Valen para todas las semanas. Por ejemplo, si los sábados cierran temprano, cerrá los horarios de la tarde. Para un solo día, usá los horarios del día elegido.</p>
+              <div class="periodo" id="fijDias"></div>
+              <div id="fijLista"></div>
+            </div>
+          </div>
         </div>
         <div class="apanel dia" id="aDia"><p class="pmsg">Tocá un día para bloquearlo o ver sus turnos.</p></div>
+      </div>
+      <div class="apanel" id="vAvi" hidden>
+        <h3 style="font-size:30px;margin-bottom:8px">Recordar turnos</h3>
+        <p class="pmsg">Turnos del próximo día de atención. Tocá "Enviar" y se abre WhatsApp con el recordatorio listo; después queda marcado. Esta lista también te llega todas las mañanas por mail.</p>
+        <div class="periodo"><label class="asig">Día <input type="date" id="aviFecha"></label></div>
+        <div id="aviLista"></div>
+      </div>
+      <div class="apanel" id="vEq" hidden>
+        <h3 style="font-size:30px;margin-bottom:8px">Equipo</h3>
+        <p class="pmsg">Cada manicurista entra con su PIN a <b style="font-weight:500;word-break:break-all" id="eqLink"></b> y ve solo los turnos que le asignes en la Agenda. Si alguien deja de trabajar, dala de baja: su historial queda guardado pero ya no puede entrar.</p>
+        <div class="acc" style="margin:12px 0 20px"><button type="button" class="btn b-no" id="eqCopiar">COPIAR LINK DEL EQUIPO</button></div>
+        <form class="dform" id="eqForm" novalidate>
+          <label>Nombre<input id="eqNombre" maxlength="40" autocomplete="off"></label>
+          <label>PIN para entrar<input id="eqPin" maxlength="20" autocomplete="off" placeholder="4 a 20 letras o números"></label>
+          <button class="btn" type="submit" id="eqBtn">AGREGAR</button>
+          <button class="btn b-no" type="button" id="eqCancel" hidden>CANCELAR</button>
+          <p class="err full" id="eqErr" role="alert" style="margin:0;color:#a3203f"></p>
+        </form>
+        <div id="eqLista"></div>
+      </div>
+      <div class="apanel" id="vSt" hidden>
+        <h3 style="font-size:30px;margin-bottom:8px">Stock</h3>
+        <p class="pmsg">Cuando una manicurista avisa que algo se terminó, aparece acá con su foto. Al autorizarlo se descuenta del stock; cuando compres, tocá "Reponer" y se suma.</p>
+        <p class="h4">PEDIDOS DEL EQUIPO</p><div id="stPed"></div>
+        <p class="h4">PARA REPONER</p><div id="stRep"></div>
+        <p class="h4">PRODUCTOS</p>
+        <div class="acc" style="margin-bottom:14px"><button type="button" class="btn b-ok" id="stNuevo">+ PRODUCTO NUEVO</button></div>
+        <form class="dform" id="stForm" novalidate hidden>
+          <label>Producto<input id="stNom" maxlength="80" autocomplete="off"></label>
+          <label>Categoría<input id="stCat" maxlength="40" list="stCats" placeholder="Ej: Esmaltes" autocomplete="off"></label>
+          <label>Stock (unidades)<input id="stStock" type="number" min="0" step="1" inputmode="numeric"></label>
+          <label>Avisar cuando queden<input id="stMin" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej: 1"></label>
+          <label>Costo por unidad ($)<input id="stCosto" inputmode="numeric" placeholder="Ej: 8000"></label>
+          <label>Rinde (servicios por unidad)<input id="stRinde" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej: 25"></label>
+          <p class="nota full" style="margin:0">Ejemplo: un esmalte de $8.000 que alcanza para 25 servicios cuesta $320 por servicio. Para descartables (limas, algodón) poné el costo de lo que se usa en un turno y rinde 1.</p>
+          <button class="btn" type="submit" id="stBtn">GUARDAR PRODUCTO</button>
+          <button class="btn b-no" type="button" id="stCancel">CANCELAR</button>
+          <p class="err full" id="stErr" role="alert" style="margin:0;color:#a3203f"></p>
+          <datalist id="stCats"></datalist>
+        </form>
+        <div id="stLista"></div>
+      </div>
+      <div class="apanel" id="vRent" hidden>
+        <h3 style="font-size:30px;margin-bottom:8px">Rentabilidad</h3>
+        <p class="pmsg">Cuenta los turnos confirmados o asistidos que ya pasaron. El costo de insumos sale de lo que cada manicurista cargó en su turno (costo del producto ÷ servicios que rinde).</p>
+        <div class="periodo" id="rPer">
+          <button type="button" class="chip" data-p="mes" aria-pressed="true">ESTE MES</button>
+          <button type="button" class="chip" data-p="ant" aria-pressed="false">MES PASADO</button>
+          <button type="button" class="chip" data-p="30" aria-pressed="false">ÚLTIMOS 30 DÍAS</button>
+          <input type="date" id="rDesde" aria-label="Desde"><input type="date" id="rHasta" aria-label="Hasta">
+          <button type="button" class="chip" id="rVer">VER</button>
+        </div>
+        <div id="rOut"></div>
       </div>
       <div class="apanel" id="vDsc" hidden>
         <h3 style="font-size:30px;margin-bottom:8px">Descuentos</h3>
@@ -423,12 +536,55 @@ footer .logo .e{font-size:21px}
   </div>
 </section>
 
+<section id="equipo">
+  <div class="wrap">
+    <h2>Espacio <span class="it" style="color:var(--lila)">equipo</span></h2>
+    <p class="sub" id="mSub">Entrá con tu PIN para ver tus turnos.</p>
+    <form class="apanel login" id="mLogin">
+      <label class="lbl" for="mPin" style="margin:0">TU PIN</label>
+      <input id="mPin" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit" style="background:var(--bosque);color:var(--crema)">ENTRAR</button>
+      <p class="err" id="mErr" role="alert"></p>
+    </form>
+    <div id="mWrap" style="display:none">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabMT" aria-selected="true">MIS TURNOS</button>
+        <button type="button" role="tab" id="tabMP" aria-selected="false">SE TERMINÓ ALGO</button>
+        <button type="button" class="salir" id="mSalir">SALIR</button>
+      </div>
+      <div class="apanel" id="vMT"><div id="mTurnos"></div></div>
+      <div class="apanel" id="vMP" hidden>
+        <h3 style="font-size:30px;margin-bottom:8px">Avisar que algo se terminó</h3>
+        <p class="pmsg" style="margin-bottom:16px">Sacale una foto al producto. La administradora lo autoriza y se descuenta del stock.</p>
+        <form class="dform" id="mpForm" novalidate>
+          <div class="tipo" role="radiogroup" aria-label="Qué pasó">
+            <label><input type="radio" name="mptipo" value="acabo" checked>Se terminó algo del stock</label>
+            <label><input type="radio" name="mptipo" value="nuevo">Hace falta un producto nuevo</label>
+          </div>
+          <label class="full" id="mpProdW">Producto<select id="mpProd"></select></label>
+          <label class="full" id="mpNomW" hidden>¿Qué producto?<input id="mpNom" maxlength="120" placeholder="Ej: Top coat mate"></label>
+          <label>Marca, color o detalle<input id="mpDet" maxlength="200"></label>
+          <label>Cantidad<input id="mpCant" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+          <label>Urgencia<select id="mpUrg"><option value="normal">Normal</option><option value="urgente">Urgente (me quedé sin)</option></select></label>
+          <label class="full">Foto del producto (obligatoria)<input id="mpFoto" type="file" accept="image/*"><img id="mpPrev" class="fotoprev" alt="Vista previa de la foto" hidden></label>
+          <label class="full">Comentario (opcional)<textarea id="mpCom" maxlength="300"></textarea></label>
+          <button class="btn" type="submit" id="mpBtn">ENVIAR AVISO</button>
+          <p class="err full" id="mpErr" role="alert" style="margin:0;color:#a3203f"></p>
+          <p class="okm full" id="mpOk" role="status"></p>
+        </form>
+        <p class="h4">MIS ÚLTIMOS AVISOS</p>
+        <div id="mpLista"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <script>
 {
 /* ================= CONFIGURACIÓN ================= */
 // 1) Pegá acá la URL de la aplicación web de Apps Script (termina en /exec).
 //    Si queda vacía, la página funciona en "modo prueba".
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw-INX9Vxc0oViNRfsbJDmBmKLls1FdmUvWPiotSuhNB9JVe1kNTcK6gjVQsj74zhee/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby6GEeYlWohj5F7NfVA07DXVeH4lpwUjY1jwE5f9VOsJmp-r7ONf_TauLpFA9zq31K_/exec';
 // 2) Número de WhatsApp de la estética, con código de país y sin espacios ni signos.
 //    Ejemplo Mendoza: 5492615551234  (54 + 9 + 261 + número)
 const WHATSAPP = '5492612709772';
@@ -468,15 +624,26 @@ const activa = r => !['Cancelada','No vino'].includes(r.estado);
 function claveTel(t) { let n = String(t||'').replace(/\D/g,''); if (n.startsWith('54')) n = n.slice(2); if (n.startsWith('9')) n = n.slice(1); if (n.startsWith('0')) n = n.slice(1); if (n.length > 10) n = n.replace(/^(\d{2,4}?)15(\d{6,8})$/, '$1$2'); return n.length >= 8 ? n.slice(-10) : ''; }
 const waNum = t => { const k = claveTel(t); return k ? '549' + k : ''; };
 
+const DIRECCION = 'Roque Sáenz Peña 1660, Barrio Bombal';
+const msjTurno = r => { const d = dParse(r.fecha); const cuando = (r.fecha === sumDias(hoy(),1) ? 'mañana ' : 'el ') + dias[d.getDay()] + ' ' + fCorta(r.fecha);
+  return `¡Hola ${String(r.nombre).trim().split(/\s+/)[0]}! Te recordamos tu turno en Espacio Merlot ${cuando} a las ${r.hora} hs (${r.servicio}${r.retiro==='Sí'?' + retirado':''}). Te esperamos en ${DIRECCION}.${r.estado==='Pendiente de seña'?' Recordá que el turno se confirma con la seña.':''} Si no podés venir, avisanos por acá así le damos el lugar a otra clienta. ¡Gracias!`; };
 /* ---------- Modo prueba (sin planilla) ---------- */
 const demo = (() => {
-  let mem = {reservas:[], bloqueos:[], recordados:{}, descuentos:[]};
+  let mem = {reservas:[], bloqueos:[], recordados:{}, descuentos:[], equipo:[], productos:[], usos:[], pedidos:[], movs:[], horarios:[]};
   try { mem = Object.assign(mem, JSON.parse(localStorage.getItem('em_demo2')) || {}); } catch(e) {}
   const save = () => { try { localStorage.setItem('em_demo2', JSON.stringify(mem)); } catch(e) {} };
   const bloques = (a,b) => { const o=[]; for (let m=aMin(a); m<aMin(b); m+=C.intervalo) o.push(deMin(m)); return o; };
   const pinOk = p => { if (p !== '1234') throw new Error('PIN incorrecto (en modo prueba es 1234)'); };
   const mensaje = n => '¡Hola ' + (String(n).trim().split(/\s+/)[0]||'') + '! Ya pasaron 3 semanas desde tu último turno en Espacio Merlot. ¿Querés reservar tu próximo service? Elegí día y horario acá: ' + location.href.split('#')[0];
   const dscDemo = () => (mem.descuentos ||= []);
+  const eqD = () => (mem.equipo ||= []), prD = () => (mem.productos ||= []), usD = () => (mem.usos ||= []), peD = () => (mem.pedidos ||= []), mvD = () => (mem.movs ||= []);
+  const ahoraTxt = () => new Date().toLocaleString('es-AR',{timeZone:ZONA,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  const porServ = p => p.rinde > 0 ? Math.round(p.costo / p.rinde) : 0;
+  const nomM = id => eqD().find(m => m.id === id)?.nombre || '';
+  const maniD = pin => { const m = eqD().find(x => x.activa && x.pin === String(pin || '').trim()); if (!m) throw new Error('PIN incorrecto'); return m; };
+  const mov = (p, tipo, cant, despues, costo, det) => mvD().push({fecha:hoy(), productoId:p.id, producto:p.nombre, tipo, cant, despues, costo:costo||0, det:det||''});
+  const proxDia = () => { let f = sumDias(hoy(), 1); for (let i = 0; i < 10; i++) { if (C.diasLaborales.includes(dParse(f).getDay()) && !mem.bloqueos.some(b => b.fecha === f)) return f; f = sumDias(f, 1); } return sumDias(hoy(), 1); };
+  const numAr = v => Number(String(v ?? '').replace(/\$/g,'').replace(/\./g,'').replace(',','.')) || 0;
   const revisar = (cod, sid, f) => {
     const c = dscDemo().find(x => x.codigo === cod);
     if (!c || !c.activo) throw new Error('Ese cupón no existe o ya no está activo.');
@@ -493,7 +660,9 @@ const demo = (() => {
       mem.reservas.filter(r => r.fecha>=p.desde && r.fecha<=p.hasta && activa(r)).forEach(r => {
         const d = oc[r.fecha] ||= {}; bloques(r.hora, r.termina).forEach(b => d[b] = (d[b]||0)+1);
       });
-      return {ok:true, bloqueados: mem.bloqueos.filter(b => b.fecha>=p.desde && b.fecha<=p.hasta).map(b => b.fecha), ocupacion: oc};
+      const limites = {};
+      for (let f = p.desde; f <= p.hasta; f = sumDias(f, 1)) { const l = limDia(f, mem.horarios || []), k = Object.keys(l); if (k.length) limites[f] = Object.fromEntries(k.map(h => [h, l[h].n])); }
+      return {ok:true, bloqueados: mem.bloqueos.filter(b => b.fecha>=p.desde && b.fecha<=p.hasta).map(b => b.fecha), ocupacion: oc, limites};
     },
     post(d) {
       try {
@@ -502,7 +671,9 @@ const demo = (() => {
           const termina = deMin(aMin(d.hora) + s.minutos + (d.retiro ? C.retiro.minutos : 0));
           if (mem.bloqueos.some(b => b.fecha === d.fecha)) throw new Error('Ese día no hay turnos.');
           const n = mem.reservas.filter(r => r.fecha === d.fecha && r.hora === d.hora && activa(r)).length;
-          if (n >= C.capacidad) throw new Error('Ese horario se acaba de ocupar. Elegí otro, por favor.');
+          const L = limDia(d.fecha, mem.horarios || [])[d.hora]?.n ?? C.capacidad;
+          if (L === 0) throw new Error('Ese horario no está disponible. Elegí otro, por favor.');
+          if (n >= L) throw new Error('Ese horario se acaba de ocupar. Elegí otro, por favor.');
           const id = 'EM-' + fCorta(d.fecha).replace('/','') + '-' + Math.floor(1000 + Math.random()*9000);
           let best = {pct:0, txt:'', c:null};
           dscDemo().filter(x => !x.codigo && x.activo && vigente(x, d.fecha) && aplica(x, s.id)).forEach(x => { if (x.porcentaje > best.pct) best = {pct:x.porcentaje, txt:'Promo ' + x.porcentaje + '%', c:null}; });
@@ -513,9 +684,122 @@ const demo = (() => {
           mem.reservas.push({descuento:best.txt, id, creada:new Date().toLocaleString('es-AR',{timeZone:ZONA,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}), fecha:d.fecha, hora:d.hora, termina, servicio:s.nombre, retiro:d.retiro?'Sí':'No', total, nombre:d.nombre, tel:d.telefono, nota:d.nota, estado:'Pendiente de seña'});
           save(); return {ok:true, id, total, termina, descuento:best.txt, rebaja:rb};
         }
+        if (String(d.action).startsWith('mani_')) {
+          const m = maniD(d.pin);
+          if (d.action === 'mani_login') return {ok:true, id:m.id, nombre:m.nombre};
+          if (d.action === 'mani_datos') {
+            const h = hoy(), de = sumDias(h,-7), ha = sumDias(h,21);
+            return {ok:true, nombre:m.nombre, hoy:h,
+              turnos: mem.reservas.filter(r => r.mani === m.id && r.fecha >= de && r.fecha <= ha && r.estado !== 'Cancelada').sort((a,b) => (a.fecha+a.hora).localeCompare(b.fecha+b.hora)).map(r => ({...r, usos: usD().filter(u => u.reserva === r.id).map(u => u.productoId)})),
+              productos: prD().filter(p => p.activo).map(p => ({id:p.id, nombre:p.nombre, categoria:p.categoria, stock:p.stock})),
+              pedidos: peD().filter(x => x.empleada === m.nombre).slice().reverse().slice(0,15)};
+          }
+          if (d.action === 'mani_uso') {
+            const r = mem.reservas.find(x => x.id === d.id);
+            if (!r || r.mani !== m.id) throw new Error('Ese turno no está asignado a vos.');
+            if (r.fecha > hoy()) throw new Error('Lo que usaste se carga el día del turno o después.');
+            mem.usos = usD().filter(u => u.reserva !== r.id);
+            prD().filter(p => (d.productos || []).includes(p.id)).forEach(p => mem.usos.push({reserva:r.id, turno:r.fecha, mani:m.nombre, productoId:p.id, producto:p.nombre, costo:porServ(p)}));
+            save(); return {ok:true};
+          }
+          if (d.action === 'mani_pedido') {
+            if (!d.foto?.datos) throw new Error('Falta la foto del producto.');
+            let prod = String(d.producto || '').trim(), pid = '';
+            if (d.productoId) { const p = prD().find(x => x.id === d.productoId); if (!p) throw new Error('No encontré ese producto.'); prod = p.nombre; pid = p.id; }
+            if (!prod) throw new Error('Decí qué producto es.');
+            peD().push({id:'IN-' + Date.now(), fecha:ahoraTxt(), empleada:m.nombre, tipo: pid ? 'Se acabó' : 'Producto nuevo', producto:prod, detalle:d.detalle || '', cantidad:String(d.cantidad || '1'), urgencia: d.urgencia === 'urgente' ? 'Urgente' : 'Normal', foto:'', mini:'data:image/jpeg;base64,' + d.foto.datos, comentario:d.comentario || '', estado:'Pendiente', productoId:pid});
+            save(); return {ok:true};
+          }
+        }
         pinOk(d.pin);
         if (d.action === 'admin_login') return {ok:true};
-        if (d.action === 'admin_datos') return {ok:true, bloqueos: mem.bloqueos.filter(b => b.fecha>=d.desde && b.fecha<=d.hasta), reservas: mem.reservas.filter(r => r.fecha>=d.desde && r.fecha<=d.hasta), estados:['Pendiente de seña','Confirmada','Cancelada','Asistió','No vino']};
+        if (d.action === 'admin_horario') {
+          const hs = (mem.horarios ||= []), L = Number(d.lugares);
+          if (d.fecha) {
+            const base = hs.find(h => !h.fecha && h.dia === dParse(d.fecha).getDay() && h.hora === d.hora)?.lugares ?? C.capacidad;
+            mem.horarios = hs.filter(h => !(h.fecha === d.fecha && h.hora === d.hora));
+            if (L !== base) mem.horarios.push({fecha:d.fecha, dia:-1, hora:d.hora, lugares:L});
+          } else {
+            mem.horarios = hs.filter(h => !(!h.fecha && h.dia === Number(d.dia) && h.hora === d.hora));
+            if (L !== C.capacidad) mem.horarios.push({fecha:'', dia:Number(d.dia), hora:d.hora, lugares:L});
+          }
+          save();
+          return {ok:true, ocupados: d.fecha ? mem.reservas.filter(r => r.fecha === d.fecha && activa(r) && bloques(r.hora, r.termina).includes(d.hora)).length : 0};
+        }
+        if (d.action === 'admin_asignar') {
+          const r = mem.reservas.find(x => x.id === d.id); if (!r) throw new Error('No encontré esa reserva');
+          if (d.mani) {
+            const m = eqD().find(x => x.id === d.mani); if (!m || !m.activa) throw new Error('Esa manicurista no está activa.');
+            const ch = mem.reservas.find(x => x.id !== r.id && x.mani === d.mani && x.fecha === r.fecha && x.hora === r.hora && activa(x));
+            if (ch) throw new Error(m.nombre + ' ya tiene a ' + ch.nombre + ' a esa hora.');
+          }
+          r.mani = d.mani || ''; save(); return {ok:true};
+        }
+        if (d.action === 'admin_avisos') {
+          const f = d.fecha || proxDia();
+          return {ok:true, fecha:f, lista: mem.reservas.filter(r => r.fecha === f && activa(r)).sort((a,b) => a.hora.localeCompare(b.hora)).map(r => ({...r, mani:nomM(r.mani), avisado:!!r.avisado, wa:'https://wa.me/' + waNum(r.tel) + '?text=' + encodeURIComponent(msjTurno(r))}))};
+        }
+        if (d.action === 'admin_avisado') { const r = mem.reservas.find(x => x.id === d.id); if (r) r.avisado = hoy(); save(); return {ok:true}; }
+        if (d.action === 'admin_equipo') { const h = hoy(); return {ok:true, lista: eqD().map(m => ({...m, proximos: mem.reservas.filter(r => r.mani === m.id && r.fecha >= h && activa(r)).length}))}; }
+        if (d.action === 'admin_equipo_guardar') {
+          const nombre = String(d.nombre || '').trim(), pin = String(d.pinMani || '').trim();
+          if (nombre.length < 2) throw new Error('Escribí el nombre.');
+          if (!/^[A-Za-z0-9]{4,20}$/.test(pin)) throw new Error('El PIN va de 4 a 20 letras o números, sin espacios.');
+          if (pin === '1234') throw new Error('Ese PIN es el del administrador. Elegí otro.');
+          if (eqD().some(m => m.pin === pin && m.id !== d.id)) throw new Error('Ese PIN ya lo usa otra persona del equipo.');
+          if (d.id) { const m = eqD().find(x => x.id === d.id); m.nombre = nombre; m.pin = pin; }
+          else eqD().push({id:'MC-' + Date.now(), nombre, pin, activa:true});
+          save(); return {ok:true};
+        }
+        if (d.action === 'admin_equipo_estado') { const m = eqD().find(x => x.id === d.id); if (m) m.activa = !!d.activa; save(); return {ok:true}; }
+        if (d.action === 'admin_stock') {
+          const pr = prD().map(p => ({...p, porServicio:porServ(p), bajo: p.activo && p.stock <= p.minimo}));
+          return {ok:true, productos:pr, categorias:[...new Set(pr.map(p => p.categoria).filter(Boolean))].sort(),
+            pedidos: peD().filter(x => x.estado === 'Pendiente' || x.estado === 'Autorizado').slice().reverse().map(x => ({...x, stock: prD().find(p => p.id === x.productoId)?.stock}))};
+        }
+        if (d.action === 'admin_producto_guardar') {
+          const nombre = String(d.nombre || '').trim(), stock = Number(d.stock || 0), minimo = Number(d.minimo || 0), costo = numAr(d.costo), rinde = Math.round(Number(d.rinde));
+          if (nombre.length < 2) throw new Error('Escribí el nombre del producto.');
+          if (!(stock >= 0) || !(minimo >= 0)) throw new Error('Revisá stock y mínimo.');
+          if (!(rinde >= 1)) throw new Error('Poné para cuántos servicios rinde (1 o más).');
+          if (prD().some(p => p.nombre.toLowerCase() === nombre.toLowerCase() && p.id !== d.id)) throw new Error('Ya hay un producto con ese nombre.');
+          let p;
+          if (d.id) { p = prD().find(x => x.id === d.id); if (stock !== p.stock) mov(p, 'Ajuste', stock - p.stock, stock, 0, 'Corrección manual'); Object.assign(p, {nombre, categoria:d.categoria || 'General', stock, minimo, costo, rinde}); }
+          else { p = {id:'PR-' + Date.now(), nombre, categoria:d.categoria || 'General', stock, minimo, costo, rinde, activo:true}; prD().push(p); mov(p, 'Alta', stock, stock, stock * costo); }
+          if (d.pedidoId) { const x = peD().find(q => q.id === d.pedidoId); if (x) { x.estado = 'Autorizado'; x.productoId = p.id; } }
+          save(); return {ok:true, id:p.id};
+        }
+        if (d.action === 'admin_producto_estado') { const p = prD().find(x => x.id === d.id); if (p) p.activo = !!d.activo; save(); return {ok:true}; }
+        if (d.action === 'admin_reponer') {
+          const p = prD().find(x => x.id === d.id), cant = Number(d.cantidad);
+          if (!p) throw new Error('No encontré ese producto.');
+          if (!(cant > 0)) throw new Error('Poné cuántas unidades entraron.');
+          if (numAr(d.costo) > 0) p.costo = numAr(d.costo);
+          p.stock += cant; mov(p, 'Reposición', cant, p.stock, cant * p.costo);
+          peD().filter(x => x.productoId === p.id && x.estado === 'Autorizado').forEach(x => x.estado = 'Repuesto');
+          save(); return {ok:true, stock:p.stock};
+        }
+        if (d.action === 'admin_pedido') {
+          const x = peD().find(q => q.id === d.id); if (!x || x.estado !== 'Pendiente') throw new Error('Ese pedido ya fue resuelto.');
+          if (d.accion === 'rechazar') x.estado = 'Rechazado';
+          else { const p = prD().find(q => q.id === x.productoId); if (p) { const n = Math.max(0, p.stock - Math.max(1, Number(x.cantidad) || 1)); mov(p, 'Baja (se terminó)', n - p.stock, n, 0); p.stock = n; } x.estado = 'Autorizado'; }
+          save(); return {ok:true};
+        }
+        if (d.action === 'admin_rentabilidad') {
+          const h = hoy(), base = () => ({turnos:0, ingresos:0, costo:0, conUso:0, ingresosConUso:0});
+          const res = base(), tec = {}, man = {}, prod = {}, sinUso = [];
+          mem.reservas.filter(r => r.fecha >= d.desde && r.fecha <= d.hasta && r.fecha <= h && ['Confirmada','Asistió'].includes(r.estado)).forEach(r => {
+            const us = usD().filter(u => u.reserva === r.id), costo = us.reduce((a,u) => a + u.costo, 0), mn = nomM(r.mani) || 'Sin asignar';
+            [res, tec[r.servicio] ||= {nombre:r.servicio, ...base()}, man[mn] ||= {nombre:mn, ...base()}].forEach(o => { o.turnos++; o.ingresos += r.total; o.costo += costo; if (us.length) { o.conUso++; o.ingresosConUso += r.total; } });
+            us.forEach(u => { const q = prod[u.producto] ||= {nombre:u.producto, usos:0, costo:0}; q.usos++; q.costo += u.costo; });
+            if (!us.length) sinUso.push({...r, mani:mn});
+          });
+          const cerrar = o => Object.assign(o, {margen:o.ingresos - o.costo, costoProm: o.conUso ? Math.round(o.costo / o.conUso) : 0, margenPct: o.ingresosConUso ? Math.round((o.ingresosConUso - o.costo) / o.ingresosConUso * 100) : null});
+          const orden = o => Object.values(o).map(cerrar).sort((a,b) => b.ingresos - a.ingresos);
+          return {ok:true, resumen:cerrar(res), compras: mvD().filter(m => m.fecha >= d.desde && m.fecha <= d.hasta && (m.tipo === 'Reposición' || m.tipo === 'Alta')).reduce((a,m) => a + m.costo, 0),
+            porTecnica:orden(tec), porManicurista:orden(man), porProducto:Object.values(prod).sort((a,b) => b.costo - a.costo), sinUso:sinUso.slice(0,40), sinUsoTotal:sinUso.length};
+        }
+        if (d.action === 'admin_datos') return {ok:true, bloqueos: mem.bloqueos.filter(b => b.fecha>=d.desde && b.fecha<=d.hasta), reservas: mem.reservas.filter(r => r.fecha>=d.desde && r.fecha<=d.hasta), estados:['Pendiente de seña','Confirmada','Cancelada','Asistió','No vino'], horarios:(mem.horarios || []).filter(h => !h.fecha || (h.fecha >= d.desde && h.fecha <= d.hasta)), equipo: eqD().map(m => ({id:m.id, nombre:m.nombre, activa:m.activa}))};
         if (d.action === 'admin_bloquear') { if (!mem.bloqueos.some(b => b.fecha === d.fecha)) mem.bloqueos.push({fecha:d.fecha, motivo:d.motivo || 'Cerrado'}); save(); return {ok:true}; }
         if (d.action === 'admin_desbloquear') { mem.bloqueos = mem.bloqueos.filter(b => b.fecha !== d.fecha); save(); return {ok:true}; }
         if (d.action === 'admin_estado') { const r = mem.reservas.find(x => x.id === d.id); if (r) r.estado = d.estado; save(); return {ok:true}; }
@@ -579,12 +863,16 @@ const servActual = () => C.servicios.find(s => s.id === S.serv);
 const duracion = () => (servActual()?.minutos || C.intervalo) + (S.retiro ? C.retiro.minutos : 0);
 const total = () => (servActual()?.precio || 0) - rebaja() + (S.retiro ? C.retiro.precio : 0);
 
+const bloquesH = (a,b) => { const o=[]; for (let m=aMin(a); m<aMin(b); m+=C.intervalo) o.push(deMin(m)); return o; };
+const slotsDia = () => { const o = []; for (let t = aMin(C.horaInicio); t + C.intervalo <= aMin(C.horaFin); t += C.intervalo) o.push(deMin(t)); return o; };
+const limDia = (f, reglas) => { const o = {}, w = dParse(f).getDay(); (reglas || []).filter(h => !h.fecha && h.dia === w).forEach(h => o[h.hora] = {n:h.lugares, fijo:true}); (reglas || []).filter(h => h.fecha === f).forEach(h => o[h.hora] = {n:h.lugares, fijo:false}); return o; };
+const optLugares = sel => Array.from({length: C.capacidad + 1}, (_, n) => `<option value="${n}" ${n===sel?'selected':''}>${n===0 ? 'Cerrado' : n===C.capacidad ? 'Normal (' + n + ')' : n===1 ? '1 lugar' : n + ' lugares'}</option>`).join('');
 function cargarMes(y, m) {
   const k = y + '-' + pad(m+1);
   if (!mesesCargados[k]) {
     mesesCargados[k] = apiGet({action:'disponibilidad', desde:ymd(y,m,1), hasta:ymd(y,m,finMes(y,m))}).then(r => {
       if (!r.ok) throw new Error(r.error || 'Error');
-      for (let d=1; d<=finMes(y,m); d++) disp[ymd(y,m,d)] = {bloq:false, oc:{}};
+      for (let d=1; d<=finMes(y,m); d++) disp[ymd(y,m,d)] = {bloq:false, oc:{}, lim:(r.limites || {})[ymd(y,m,d)] || {}};
       (r.bloqueados || []).forEach(f => { if (disp[f]) disp[f].bloq = true; });
       Object.entries(r.ocupacion || {}).forEach(([f,oc]) => { if (disp[f]) disp[f].oc = oc; });
     }).catch(e => { delete mesesCargados[k]; throw e; });
@@ -601,7 +889,7 @@ function horarios(f) {
   for (let t = ini; t + dur <= fin; t += C.intervalo) {
     if (t <= limite) continue;
     let libres = C.capacidad;
-    for (let b = t; b < t + dur; b += C.intervalo) libres = Math.min(libres, C.capacidad - (d.oc[deMin(b)] || 0));
+    for (let b = t; b < t + dur; b += C.intervalo) { const k = deMin(b), cap = (d.lim && k in d.lim) ? d.lim[k] : C.capacidad; libres = Math.min(libres, cap - (d.oc[k] || 0)); }
     if (libres > 0) out.push({h: deMin(t), libres});
   }
   return out;
@@ -752,10 +1040,12 @@ const A = {pin:'', vista:null, sel:null, datos:{bloqueos:[], reservas:[], estado
 try { A.pin = sessionStorage.getItem('em_pin') || ''; } catch(e) {}
 
 function rutas() {
-  const adm = location.hash === '#admin';
-  $('sitio').style.display = adm ? 'none' : '';
+  const adm = location.hash === '#admin', eq = location.hash === '#equipo';
+  $('sitio').style.display = adm || eq ? 'none' : '';
   $('admin').style.display = adm ? 'block' : 'none';
+  $('equipo').style.display = eq ? 'block' : 'none';
   if (adm) { scrollTo(0,0); if (A.pin) entrar(A.pin, true); }
+  else if (eq) { scrollTo(0,0); if (M.pin) mEntrar(M.pin, true); }
   else refrescarPromos();
 }
 async function entrar(pin, silencioso) {
@@ -766,23 +1056,28 @@ async function entrar(pin, silencioso) {
     A.pin = pin; try { sessionStorage.setItem('em_pin', pin); } catch(e) {}
     $('login').style.display = 'none'; $('admWrap').style.display = 'block';
     if (!A.vista) { const p = dParse(primerDia()); A.vista = [p.getFullYear(), p.getMonth()]; }
-    cargarAdmin(); cargarRecordatorios(); cargarPendientes();
+    cargarAdmin(); cargarRecordatorios(); cargarPendientes(); cargarAvisos(); cargarStock();
   } catch (e) {
     A.pin = ''; try { sessionStorage.removeItem('em_pin'); } catch(x) {}
     if (!silencioso) $('loginErr').textContent = e.message || 'No se pudo entrar';
   }
 }
 function tab(cual) {
-  [['pen','tabPen','vPen'],['ag','tabAg','vAg'],['rec','tabRec','vRec'],['dsc','tabDsc','vDsc']].forEach(([k,t,v]) => { $(t).setAttribute('aria-selected', k === cual); $(v).hidden = k !== cual; });
+  [['pen','tabPen','vPen'],['ag','tabAg','vAg'],['avi','tabAvi','vAvi'],['rec','tabRec','vRec'],['eq','tabEq','vEq'],['st','tabSt','vSt'],['rent','tabRent','vRent'],['dsc','tabDsc','vDsc']].forEach(([k,t,v]) => { $(t).setAttribute('aria-selected', k === cual); $(v).hidden = k !== cual; });
   if (cual === 'rec') cargarRecordatorios();
   if (cual === 'pen') cargarPendientes();
   if (cual === 'ag') cargarAdmin();
   if (cual === 'dsc') cargarDescuentos();
+  if (cual === 'avi') cargarAvisos();
+  if (cual === 'eq') cargarEquipo();
+  if (cual === 'st') cargarStock();
+  if (cual === 'rent') { if (!$('rDesde').value) periodo('mes'); else cargarRent(); }
 }
 $('tabPen').addEventListener('click', () => tab('pen'));
 $('tabAg').addEventListener('click', () => tab('ag'));
 $('tabRec').addEventListener('click', () => tab('rec'));
 $('tabDsc').addEventListener('click', () => tab('dsc'));
+['Avi','Eq','St','Rent'].forEach(k => $('tab' + k).addEventListener('click', () => tab(k.toLowerCase())));
 
 /* Descuentos */
 async function cargarDescuentos() {
@@ -873,7 +1168,7 @@ async function cargarAdmin() {
   try {
     const r = await apiPost({action:'admin_datos', pin:A.pin, desde:ymd(y,m,1), hasta:ymd(y,m,finMes(y,m))});
     if (!r.ok) throw new Error(r.error);
-    A.datos = r; renderAdminCal(); renderDia();
+    A.datos = r; renderAdminCal(); renderDia(); renderFijos();
   } catch (e) { $('aDia').innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
 }
 function renderAdminCal() {
@@ -894,9 +1189,38 @@ function renderDia() {
   let h = `<h3>${cap(fLinda(f))}</h3>`;
   if (b) h += `<p class="pmsg" style="margin-bottom:10px">Cerrado: ${esc(b.motivo)}</p><div class="blqbox"><button class="btn" type="button" id="desbloq">HABILITAR DÍA</button></div>`;
   else if (!C.diasLaborales.includes(dParse(f).getDay())) h += '<p class="pmsg" style="margin-bottom:18px">Domingo: no se trabaja.</p>';
-  else h += `<div class="blqbox"><input id="motivo" placeholder="Motivo (ej. feriado)" maxlength="80" aria-label="Motivo"><button class="btn" type="button" id="bloq">CERRAR DÍA</button></div>` + (rs.some(activa) ? '<p class="pmsg" style="margin:-8px 0 16px">Ojo: este día ya tiene turnos. Si lo cerrás, avisales.</p>' : '');
-  h += rs.length ? rs.map(r => `<div class="turno ${activa(r)?'':'apagado'}"><div class="t1"><b>${esc(r.hora)} · ${esc(r.nombre)}</b><span>${pesos(r.total)}</span></div><small>${esc(r.servicio)}${r.retiro==='Sí'?' + retirado':''}${r.descuento?' · '+esc(r.descuento):''} · ${esc(r.id)}</small>${r.nota?`<small>“${esc(r.nota)}”</small>`:''}<small><a href="https://wa.me/${esc(waNum(r.tel))}" target="_blank" rel="noopener">WhatsApp ${esc(r.tel)}</a></small><select data-id="${esc(r.id)}" aria-label="Estado del turno">${A.datos.estados.map(s => `<option ${s===r.estado?'selected':''}>${esc(s)}</option>`).join('')}</select>${r.estado==='Pendiente de seña' ? botones(r.id) : r.estado==='Confirmada' ? botones(r.id, false) : ''}</div>`).join('') : '<p class="pmsg">Sin turnos este día.</p>';
+  else {
+    h += `<div class="blqbox"><input id="motivo" placeholder="Motivo (ej. feriado)" maxlength="80" aria-label="Motivo"><button class="btn" type="button" id="bloq">CERRAR DÍA</button></div>` + (rs.some(activa) ? '<p class="pmsg" style="margin:-8px 0 16px">Ojo: este día ya tiene turnos. Si lo cerrás, avisales.</p>' : '');
+    const lim = limDia(f, A.datos.horarios), dn = dias[dParse(f).getDay()];
+    h += `<details class="hdia" ${Object.keys(lim).length ? 'open' : ''}><summary class="h4" style="cursor:pointer;margin-top:4px">HORARIOS DE ESTE DÍA${Object.values(lim).some(x => x.n < C.capacidad) ? ' · CON LÍMITES' : ''}</summary><p class="nota" style="margin:4px 0 6px">Cerrá un horario o dejalo con menos lugares solo para este día.</p>` +
+      slotsDia().map(hr => { const l = lim[hr], n = l ? l.n : C.capacidad, oc = rs.filter(r => activa(r) && bloquesH(r.hora, r.termina).includes(hr)).length;
+        return `<div class="hrow ${n < C.capacidad ? 'lim' : ''}"><b>${hr}</b><small>${oc ? oc + ' turno' + (oc>1?'s':'') : 'libre'}${l && l.fijo ? ' · fijo semanal' : ''}</small><select data-hor="${hr}" aria-label="Lugares a las ${hr}">${optLugares(n)}</select></div>`; }).join('') + '</details>';
+  }
+  h += rs.length ? rs.map(r => `<div class="turno ${activa(r)?'':'apagado'}"><div class="t1"><b>${esc(r.hora)} · ${esc(r.nombre)}</b><span>${pesos(r.total)}</span></div><small>${esc(r.servicio)}${r.retiro==='Sí'?' + retirado':''}${r.descuento?' · '+esc(r.descuento):''} · ${esc(r.id)}</small>${r.nota?`<small>“${esc(r.nota)}”</small>`:''}<small><a href="https://wa.me/${esc(waNum(r.tel))}" target="_blank" rel="noopener">WhatsApp ${esc(r.tel)}</a></small>${activa(r) ? selAsig(r) : ''}<select data-id="${esc(r.id)}" aria-label="Estado del turno">${A.datos.estados.map(s => `<option ${s===r.estado?'selected':''}>${esc(s)}</option>`).join('')}</select>${r.estado==='Pendiente de seña' ? botones(r.id) : r.estado==='Confirmada' ? botones(r.id, false) : ''}</div>`).join('') : '<p class="pmsg">Sin turnos este día.</p>';
   box.innerHTML = (A.aviso || '') + h;
+}
+A.fijDia = 6;
+function renderFijos() {
+  if ($('fijBox').hidden || !A.datos) return;
+  const nom = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  $('fijDias').innerHTML = C.diasLaborales.map(d => `<button type="button" class="chip dia" data-d="${d}" aria-pressed="${d===A.fijDia}">${nom[d].toUpperCase()}</button>`).join('');
+  const reglas = (A.datos.horarios || []).filter(h => !h.fecha && h.dia === A.fijDia);
+  $('fijLista').innerHTML = slotsDia().map(hr => { const r = reglas.find(x => x.hora === hr), n = r ? r.lugares : C.capacidad;
+    return `<div class="hrow ${n < C.capacidad ? 'lim' : ''}"><b>${hr}</b><small></small><select data-fij="${hr}" aria-label="Lugares fijos a las ${hr}">${optLugares(n)}</select></div>`; }).join('');
+}
+$('fijBtn').addEventListener('click', () => { const b = $('fijBox'); b.hidden = !b.hidden; $('fijBtn').setAttribute('aria-expanded', !b.hidden); renderFijos(); });
+$('fijDias').addEventListener('click', e => { const c = e.target.closest('[data-d]'); if (c) { A.fijDia = Number(c.dataset.d); renderFijos(); } });
+$('fijLista').addEventListener('change', async e => {
+  const sl = e.target.closest('select[data-fij]'); if (!sl) return;
+  sl.disabled = true;
+  const r = await apiPost({action:'admin_horario', pin:A.pin, dia:A.fijDia, hora:sl.dataset.fij, lugares:Number(sl.value)});
+  if (!r.ok) $('fijLista').insertAdjacentHTML('afterbegin', `<p class="aerr">${esc(r.error)}</p>`);
+  invalidar(); cargarAdmin();
+});
+function selAsig(r) {
+  const eq = (A.datos.equipo || []).filter(m => m.activa || m.id === r.mani);
+  if (!eq.length) return '<small>Para asignar quién lo atiende, cargá el equipo en la pestaña Equipo.</small>';
+  return `<label class="asig">Atiende <select data-asig="${esc(r.id)}" aria-label="Manicurista que atiende"><option value="">Sin asignar</option>${eq.map(m => `<option value="${esc(m.id)}" ${m.id===r.mani?'selected':''}>${esc(m.nombre)}${m.activa?'':' (de baja)'}</option>`).join('')}</select></label>`;
 }
 const aErr = m => $('aDia').insertAdjacentHTML('afterbegin', `<p class="aerr">${esc(m)}</p>`);
 
@@ -924,12 +1248,273 @@ $('aDia').addEventListener('click', async e => {
   if (e.target.id === 'desbloq') { e.target.disabled = true; const r = await apiPost({action:'admin_desbloquear', pin:A.pin, fecha:A.sel}); if (!r.ok) aErr(r.error); invalidar(); cargarAdmin(); }
 });
 $('aDia').addEventListener('change', async e => {
+  const hs = e.target.closest('select[data-hor]');
+  if (hs) {
+    hs.disabled = true; const L = Number(hs.value);
+    const r = await apiPost({action:'admin_horario', pin:A.pin, fecha:A.sel, hora:hs.dataset.hor, lugares:L});
+    A.aviso = !r.ok ? `<p class="aerr">${esc(r.error)}</p>` : r.ocupados > L ? `<p class="aerr">Ojo: a las ${esc(hs.dataset.hor)} ya hay ${r.ocupados} turno${r.ocupados>1?'s':''} reservado${r.ocupados>1?'s':''}. No se cancelan solos: si hace falta, avisales y cancelalos.</p>` : '';
+    invalidar(); return cargarAdmin();
+  }
+  const a = e.target.closest('select[data-asig]');
+  if (a) { a.disabled = true; const r = await apiPost({action:'admin_asignar', pin:A.pin, id:a.dataset.asig, mani:a.value}); await cargarAdmin(); if (!r.ok) aErr(r.error); return; }
   const s = e.target.closest('select[data-id]'); if (!s) return;
   s.disabled = true;
   const r = await apiPost({action:'admin_estado', pin:A.pin, id:s.dataset.id, estado:s.value});
   if (!r.ok) aErr(r.error); invalidar(); cargarAdmin();
 });
 addEventListener('hashchange', rutas);
+
+/* Mañana: recordar turnos */
+async function cargarAvisos(fecha) {
+  try {
+    const r = await apiPost({action:'admin_avisos', pin:A.pin, fecha: fecha || $('aviFecha').value || ''});
+    if (!r.ok) throw new Error(r.error);
+    $('aviFecha').value = r.fecha;
+    const faltan = r.lista.filter(t => !t.avisado).length;
+    $('aviN').hidden = !faltan; $('aviN').textContent = faltan;
+    $('aviLista').innerHTML = `<p class="pdia">${fLinda(r.fecha).toUpperCase()}</p>` + (r.lista.length ? r.lista.map(t => `<div class="rec"><div><b style="font-weight:500">${esc(t.hora)} · ${esc(t.nombre)}</b>${t.estado==='Pendiente de seña'?'<span class="pill sena">Sin seña</span>':''}<small>${esc(t.servicio)}${t.retiro==='Sí'?' + retirado':''} · ${t.mani ? 'atiende ' + esc(t.mani) : 'sin asignar'} · ${esc(t.tel)}</small></div><a class="btn ${t.avisado?'hecho':''}" href="${esc(t.wa)}" target="_blank" rel="noopener" data-avi="${esc(t.id)}">${t.avisado?'ENVIADO ✓':'ENVIAR'}</a></div>`).join('') : '<p class="pmsg">No hay turnos ese día.</p>');
+  } catch (e) { $('aviLista').innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
+}
+$('aviFecha').addEventListener('change', () => cargarAvisos($('aviFecha').value));
+$('aviLista').addEventListener('click', e => {
+  const a = e.target.closest('a[data-avi]'); if (!a) return;
+  apiPost({action:'admin_avisado', pin:A.pin, id:a.dataset.avi}).then(() => setTimeout(() => cargarAvisos($('aviFecha').value), 400));
+});
+
+/* Equipo */
+const linkEquipo = () => location.href.split('#')[0] + '#equipo';
+async function cargarEquipo() {
+  $('eqLink').textContent = linkEquipo();
+  try {
+    const r = await apiPost({action:'admin_equipo', pin:A.pin});
+    if (!r.ok) throw new Error(r.error);
+    A.equipo = r.lista;
+    $('eqLista').innerHTML = r.lista.length ? r.lista.map(m => `<div class="dc"><div><b>${esc(m.nombre)}</b>${m.activa?'<span class="pill on">Activa</span>':'<span class="pill pau">De baja</span>'}<small>PIN: ${esc(m.pin)} · ${m.proximos} turno${m.proximos==1?'':'s'} próximo${m.proximos==1?'':'s'}</small></div><div class="acc" data-eq="${esc(m.id)}"><button type="button" class="btn b-no" data-e="editar">EDITAR</button><button type="button" class="btn b-no" data-e="${m.activa?'baja':'alta'}">${m.activa?'DAR DE BAJA':'REACTIVAR'}</button></div></div>`).join('') : '<p class="pmsg">Todavía no cargaste a nadie. Agregá a cada manicurista con un PIN para que entre.</p>';
+  } catch (e) { $('eqLista').innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
+}
+function eqReset() { delete $('eqForm').dataset.id; $('eqNombre').value = ''; $('eqPin').value = ''; $('eqBtn').textContent = 'AGREGAR'; $('eqCancel').hidden = true; $('eqErr').textContent = ''; }
+$('eqCancel').addEventListener('click', eqReset);
+$('eqForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('eqErr').textContent = '';
+  const r = await apiPost({action:'admin_equipo_guardar', pin:A.pin, id:$('eqForm').dataset.id || '', nombre:$('eqNombre').value.trim(), pinMani:$('eqPin').value.trim()});
+  if (!r.ok) { $('eqErr').textContent = r.error; return; }
+  eqReset(); cargarEquipo(); cargarAdmin();
+});
+$('eqLista').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-e]'); if (!b) return;
+  const box = b.closest('.acc'), id = box.dataset.eq, m = (A.equipo || []).find(x => x.id === id);
+  if (b.dataset.e === 'editar') { $('eqForm').dataset.id = id; $('eqNombre').value = m.nombre; $('eqPin').value = m.pin; $('eqBtn').textContent = 'GUARDAR'; $('eqCancel').hidden = false; $('eqNombre').focus(); return; }
+  if (b.dataset.e === 'baja') { box.dataset.prev = box.innerHTML; box.innerHTML = `<span class="seguro">${m.proximos ? `Tiene ${m.proximos} turno${m.proximos==1?'':'s'} asignado${m.proximos==1?'':'s'}: reasignalos en la Agenda. ` : ''}¿Dar de baja?</span><button type="button" class="btn b-si" data-e="sibaja">SÍ</button><button type="button" class="btn b-no" data-e="no">NO</button>`; return; }
+  if (b.dataset.e === 'no') { box.innerHTML = box.dataset.prev; return; }
+  box.querySelectorAll('button').forEach(x => x.disabled = true);
+  const r = await apiPost({action:'admin_equipo_estado', pin:A.pin, id, activa: b.dataset.e === 'alta'});
+  if (!r.ok) $('eqErr').textContent = r.error;
+  cargarEquipo(); cargarAdmin();
+});
+$('eqCopiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(linkEquipo()); $('eqCopiar').textContent = 'LINK COPIADO ✓'; }
+  catch (e) { prompt('Copiá este link:', linkEquipo()); }
+  setTimeout(() => $('eqCopiar').textContent = 'COPIAR LINK DEL EQUIPO', 2500);
+});
+
+/* Stock */
+async function cargarStock() {
+  try {
+    const r = await apiPost({action:'admin_stock', pin:A.pin});
+    if (!r.ok) throw new Error(r.error);
+    A.stock = r; renderStock();
+  } catch (e) { $('stPed').innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
+}
+function renderStock() {
+  const r = A.stock, pend = r.pedidos.filter(x => x.estado === 'Pendiente'), aut = r.pedidos.filter(x => x.estado === 'Autorizado');
+  const bajos = r.productos.filter(p => p.bajo && !aut.some(x => x.productoId === p.id));
+  $('stN').hidden = !pend.length; $('stN').textContent = pend.length;
+  $('stCats').innerHTML = r.categorias.map(c => `<option value="${esc(c)}">`).join('');
+  $('stPed').innerHTML = pend.length ? pend.map(x => `<div class="ped"><div class="foto">${x.mini ? `<a href="${esc(x.foto || x.mini)}" target="_blank" rel="noopener"><img src="${esc(x.mini)}" alt="Foto de ${esc(x.producto)}" loading="lazy" referrerpolicy="no-referrer"></a>` : 'Sin foto'}</div><div><b>${esc(x.producto)}</b> <span class="pill ${x.tipo==='Se acabó'?'pau':'on'}">${esc(x.tipo)}</span>${x.urgencia==='Urgente'?'<span class="pill ven">Urgente</span>':''}<small>${esc(x.empleada)} · ${esc(x.fecha)} · cantidad ${esc(x.cantidad)}${x.productoId && x.stock != null ? ' · en stock: ' + esc(x.stock) : ''}</small>${x.detalle?`<small>${esc(x.detalle)}</small>`:''}${x.comentario?`<small>“${esc(x.comentario)}”</small>`:''}<div class="acc" data-ped="${esc(x.id)}">${x.tipo==='Se acabó' && x.productoId ? '<button type="button" class="btn b-ok" data-p="autorizar">AUTORIZAR BAJA</button>' : '<button type="button" class="btn b-ok" data-p="cargar">CARGAR COMO PRODUCTO</button>'}<button type="button" class="btn b-no" data-p="rechazar">RECHAZAR</button></div></div></div>`).join('') : '<p class="pmsg">No hay avisos nuevos del equipo.</p>';
+  const filaRep = (p, motivo) => `<div class="dc"><div><b>${esc(p ? p.nombre : '')}</b><small>${motivo}</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button></div></div>`;
+  const rep = aut.map(x => { const p = r.productos.find(q => q.id === x.productoId); return p ? filaRep(p, `Avisó ${esc(x.empleada)} el ${esc(x.fecha.split(/[ ,]/)[0])} · quedan ${esc(p.stock)}`) : `<div class="dc"><div><b>${esc(x.producto)}</b><small>Autorizado, sin producto en el stock</small></div></div>`; })
+    .concat(bajos.map(p => filaRep(p, `Quedan ${esc(p.stock)} (avisar con ${esc(p.minimo)})`)));
+  $('stRep').innerHTML = rep.length ? rep.join('') : '<p class="pmsg">Nada para reponer. ✓</p>';
+  const cats = {}; r.productos.forEach(p => (cats[p.categoria || 'General'] ||= []).push(p));
+  $('stLista').innerHTML = r.productos.length ? Object.keys(cats).sort().map(c => `<p class="pdia">${esc(c.toUpperCase())}</p>` + cats[c].map(p => `<div class="dc" style="${p.activo?'':'opacity:.6'}"><div><b>${esc(p.nombre)}</b>${p.bajo?'<span class="pill ven">Reponer</span>':''}${p.activo?'':'<span class="pill pau">Pausado</span>'}<small>Stock: ${esc(p.stock)} · ${pesos(p.costo)} c/u · rinde ${esc(p.rinde)} → ${pesos(p.porServicio)} por servicio</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button><button type="button" class="btn b-no" data-s="editar">EDITAR</button><button type="button" class="btn b-no" data-s="${p.activo?'pausar':'activar'}">${p.activo?'PAUSAR':'ACTIVAR'}</button></div></div>`).join('')).join('') : '<p class="pmsg">Todavía no hay productos. Cargalos con "+ Producto nuevo" para que el equipo pueda marcarlos.</p>';
+}
+function stAbrir(p, pedido) {
+  const f = $('stForm'); f.hidden = false; $('stErr').textContent = '';
+  f.dataset.id = p?.id || ''; f.dataset.pedido = pedido?.id || '';
+  $('stNom').value = p?.nombre || pedido?.producto || ''; $('stCat').value = p?.categoria || '';
+  $('stStock').value = p ? p.stock : 0; $('stMin').value = p ? p.minimo : 1; $('stCosto').value = p ? p.costo : ''; $('stRinde').value = p ? p.rinde : '';
+  $('stBtn').textContent = p ? 'GUARDAR CAMBIOS' : 'GUARDAR PRODUCTO';
+  f.scrollIntoView({behavior:'smooth', block:'center'}); $('stNom').focus({preventScroll:true});
+}
+$('stNuevo').addEventListener('click', () => stAbrir(null));
+$('stCancel').addEventListener('click', () => { $('stForm').hidden = true; });
+$('stForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('stErr').textContent = '';
+  const f = $('stForm');
+  const r = await apiPost({action:'admin_producto_guardar', pin:A.pin, id:f.dataset.id, pedidoId:f.dataset.pedido, nombre:$('stNom').value.trim(), categoria:$('stCat').value.trim(), stock:$('stStock').value, minimo:$('stMin').value, costo:$('stCosto').value, rinde:$('stRinde').value});
+  if (!r.ok) { $('stErr').textContent = r.error; return; }
+  f.hidden = true; cargarStock();
+});
+$('vSt').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-p],button[data-s]'); if (!b) return;
+  const box = b.closest('.acc');
+  if (b.dataset.p) {
+    const id = box.dataset.ped, x = A.stock.pedidos.find(q => q.id === id);
+    if (b.dataset.p === 'cargar') { stAbrir(null, x); return; }
+    box.querySelectorAll('button').forEach(q => q.disabled = true);
+    const r = await apiPost({action:'admin_pedido', pin:A.pin, id, accion:b.dataset.p});
+    if (!r.ok) { box.insertAdjacentHTML('afterend', `<p class="aerr">${esc(r.error)}</p>`); return; }
+    return cargarStock();
+  }
+  const id = box.dataset.prod, p = A.stock.productos.find(q => q.id === id), a = b.dataset.s;
+  if (a === 'editar') return stAbrir(p);
+  if (a === 'reponer') { box.dataset.prev = box.innerHTML; box.innerHTML = `<div class="inl"><input type="number" min="1" step="1" inputmode="numeric" placeholder="Unidades" data-rc aria-label="Unidades que entraron"><input inputmode="numeric" placeholder="Costo c/u (opcional)" data-rp aria-label="Costo por unidad"><button type="button" class="btn b-ok" data-s="okrep">SUMAR</button><button type="button" class="btn b-no" data-s="no">✕</button></div>`; box.querySelector('[data-rc]').focus(); return; }
+  if (a === 'no') { box.innerHTML = box.dataset.prev; return; }
+  b.disabled = true;
+  const r = a === 'okrep' ? await apiPost({action:'admin_reponer', pin:A.pin, id, cantidad:box.querySelector('[data-rc]').value, costo:box.querySelector('[data-rp]').value})
+                          : await apiPost({action:'admin_producto_estado', pin:A.pin, id, activo: a === 'activar'});
+  if (!r.ok) { b.disabled = false; box.insertAdjacentHTML('beforeend', `<p class="aerr" style="width:100%">${esc(r.error)}</p>`); return; }
+  cargarStock();
+});
+
+/* Rentabilidad */
+function periodo(k) {
+  const h = hoy(), [y, m] = h.split('-').map(Number);
+  let d1, d2 = h;
+  if (k === 'mes') d1 = ymd(y, m-1, 1);
+  if (k === 'ant') { const pm = m === 1 ? 11 : m-2, py = m === 1 ? y-1 : y; d1 = ymd(py, pm, 1); d2 = ymd(py, pm, finMes(py, pm)); }
+  if (k === '30') d1 = sumDias(h, -29);
+  $('rDesde').value = d1; $('rHasta').value = d2;
+  document.querySelectorAll('#rPer [data-p]').forEach(c => c.setAttribute('aria-pressed', c.dataset.p === k));
+  cargarRent();
+}
+$('rPer').addEventListener('click', e => { const c = e.target.closest('[data-p]'); if (c) periodo(c.dataset.p); });
+$('rVer').addEventListener('click', () => { document.querySelectorAll('#rPer [data-p]').forEach(c => c.setAttribute('aria-pressed', 'false')); cargarRent(); });
+async function cargarRent() {
+  const out = $('rOut'); out.innerHTML = '<p class="pmsg">Calculando…</p>';
+  try {
+    const r = await apiPost({action:'admin_rentabilidad', pin:A.pin, desde:$('rDesde').value, hasta:$('rHasta').value});
+    if (!r.ok) throw new Error(r.error);
+    const x = r.resumen, pct = v => v == null ? '—' : v + '%';
+    const kpi = (k, v) => `<div class="kpi"><small>${k}</small><b>${v}</b></div>`;
+    let h = `<div class="kpis">${kpi('TURNOS', x.turnos)}${kpi('INGRESOS', pesos(x.ingresos))}${kpi('COSTO INSUMOS', pesos(x.costo))}${kpi('MARGEN', pesos(x.margen))}${kpi('MARGEN %', pct(x.margenPct))}${kpi('COMPRAS DE INSUMOS', pesos(r.compras))}</div>`;
+    if (r.sinUsoTotal) h += `<div class="aviso"><span>${r.sinUsoTotal} turno${r.sinUsoTotal==1?'':'s'} sin cargar lo que se usó. El margen % se calcula solo con los turnos que tienen los insumos cargados.</span></div>`;
+    if (!x.turnos) h += '<p class="pmsg">No hay turnos confirmados o asistidos en estas fechas.</p>';
+    const tabla = (cab, filas) => `<div class="twrap"><table class="tabla"><thead><tr>${cab.map((c,i) => `<th class="${i?'n':''}">${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map((c,i) => `<td class="${i?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (r.porTecnica.length) h += '<p class="h4">POR TÉCNICA</p>' + tabla(['Técnica','Turnos','Ingresos','Insumos por turno','Margen %'], r.porTecnica.map(t => [esc(t.nombre), t.turnos, pesos(t.ingresos), t.conUso ? pesos(t.costoProm) : '—', pct(t.margenPct)]));
+    if (r.porManicurista.length) h += '<p class="h4">POR MANICURISTA</p>' + tabla(['Nombre','Turnos','Ingresos','Cargó insumos','Costo insumos'], r.porManicurista.map(t => [esc(t.nombre), t.turnos, pesos(t.ingresos), t.conUso + ' de ' + t.turnos, pesos(t.costo)]));
+    if (r.porProducto.length) h += '<p class="h4">PRODUCTOS MÁS USADOS</p>' + tabla(['Producto','Veces','Costo'], r.porProducto.map(t => [esc(t.nombre), t.usos, pesos(t.costo)]));
+    if (r.sinUso.length) h += '<p class="h4">TURNOS SIN INSUMOS CARGADOS</p>' + r.sinUso.map(t => `<div class="rec"><div><b style="font-weight:500">${fCorta(t.fecha)} ${esc(t.hora)} · ${esc(t.nombre)}</b><small>${esc(t.servicio)} · ${esc(t.mani)}</small></div></div>`).join('');
+    out.innerHTML = h;
+  } catch (e) { out.innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
+}
+
+/* ---------- Portal del equipo (#equipo) ---------- */
+const M = {pin:'', datos:null, abierto:null, foto:null};
+try { M.pin = sessionStorage.getItem('em_mpin') || ''; } catch(e) {}
+async function mEntrar(pin, silencioso) {
+  $('mErr').textContent = '';
+  try {
+    const r = await apiPost({action:'mani_login', pin});
+    if (!r.ok) throw new Error(r.error);
+    M.pin = pin; try { sessionStorage.setItem('em_mpin', pin); } catch(e) {}
+    $('mLogin').style.display = 'none'; $('mWrap').style.display = 'block';
+    $('mSub').textContent = '¡Hola ' + r.nombre + '! Acá ves tus turnos, cargás lo que usaste y avisás si algo se terminó.';
+    mCargar();
+  } catch (e) {
+    M.pin = ''; try { sessionStorage.removeItem('em_mpin'); } catch(x) {}
+    if (!silencioso) $('mErr').textContent = e.message || 'No se pudo entrar';
+  }
+}
+async function mCargar() {
+  try {
+    const r = await apiPost({action:'mani_datos', pin:M.pin});
+    if (!r.ok) throw new Error(r.error);
+    M.datos = r; mTurnos(); mPedidos();
+  } catch (e) { $('mTurnos').innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
+}
+function mTurnos() {
+  const d = M.datos, h0 = d.hoy || hoy();
+  const nom = id => d.productos.find(p => p.id === id)?.nombre || '';
+  const card = t => {
+    const puede = t.fecha <= h0 && activa(t), n = t.usos.length;
+    let h = `<div class="turno" data-t="${esc(t.id)}"><div class="t1"><b>${esc(t.hora)} · ${esc(t.nombre)}</b>${t.estado==='Pendiente de seña'?'<span class="pill sena">Sin seña</span>':''}</div><small>${esc(t.servicio)}${t.retiro==='Sí'?' + retirado':''}</small>${t.nota?`<small>“${esc(t.nota)}”</small>`:''}`;
+    if (puede) {
+      h += n ? `<small>Usaste: ${esc(t.usos.map(nom).filter(Boolean).join(', '))}</small>` : '<small style="color:var(--vino);font-weight:500">Falta cargar lo que usaste</small>';
+      h += M.abierto === t.id ? mChecklist(t) : `<div class="acc"><button type="button" class="btn ${n?'b-no':'b-ok'}" data-m="abrir">${n?'EDITAR LO QUE USÉ':'CARGAR LO QUE USÉ'}</button></div>`;
+    }
+    return h + '</div>';
+  };
+  const grupo = lista => { let h = '', dia = ''; lista.forEach(t => { if (t.fecha !== dia) { dia = t.fecha; h += `<p class="pdia">${t.fecha===h0?'HOY · ':t.fecha===sumDias(h0,1)?'MAÑANA · ':''}${fLinda(t.fecha).toUpperCase()}</p>`; } h += card(t); }); return h; };
+  const prox = d.turnos.filter(t => t.fecha >= h0), prev = d.turnos.filter(t => t.fecha < h0).reverse();
+  let h = '<h3 style="font-size:30px;margin-bottom:6px">Mis turnos</h3>';
+  h += prox.length ? grupo(prox) : '<p class="pmsg">No tenés turnos asignados por ahora.</p>';
+  if (prev.length) h += '<p class="h4">ÚLTIMOS 7 DÍAS</p>' + grupo(prev);
+  $('mTurnos').innerHTML = h;
+}
+function mChecklist(t) {
+  if (!M.datos.productos.length) return '<p class="pmsg">Todavía no hay productos cargados en el stock. Avisale a la administradora.</p><div class="acc"><button type="button" class="btn b-no" data-m="cerrar">CERRAR</button></div>';
+  const cats = {}; M.datos.productos.forEach(p => (cats[p.categoria || 'General'] ||= []).push(p));
+  return `<div class="usos">${Object.keys(cats).sort().map(c => `<p class="ucat">${esc(c.toUpperCase())}</p>` + cats[c].map(p => `<label><input type="checkbox" value="${esc(p.id)}" ${t.usos.includes(p.id)?'checked':''}>${esc(p.nombre)}</label>`).join('')).join('')}</div><div class="acc"><button type="button" class="btn b-ok" data-m="guardar">GUARDAR</button><button type="button" class="btn b-no" data-m="cerrar">CANCELAR</button></div><p class="err" data-merr></p>`;
+}
+$('mTurnos').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-m]'); if (!b) return;
+  const card = b.closest('[data-t]'), id = card.dataset.t;
+  if (b.dataset.m === 'abrir') { M.abierto = id; mTurnos(); return; }
+  if (b.dataset.m === 'cerrar') { M.abierto = null; mTurnos(); return; }
+  const ids = [...card.querySelectorAll('.usos input:checked')].map(i => i.value);
+  b.disabled = true; b.textContent = 'GUARDANDO…';
+  const r = await apiPost({action:'mani_uso', pin:M.pin, id, productos:ids});
+  if (!r.ok) { card.querySelector('[data-merr]').textContent = r.error; b.disabled = false; b.textContent = 'GUARDAR'; return; }
+  M.abierto = null; mCargar();
+});
+const estadoPedido = s => ({Pendiente:'Esperando', Autorizado:'Autorizado', Repuesto:'Ya repuesto', Rechazado:'Rechazado'}[s] || s);
+function mPedidos() {
+  const d = M.datos, sel = $('mpProd').value;
+  $('mpProd').innerHTML = d.productos.length ? '<option value="">Elegí el producto</option>' + d.productos.map(p => `<option value="${esc(p.id)}">${esc(p.nombre)}${p.categoria?' · '+esc(p.categoria):''}</option>`).join('') : '<option value="">(todavía no hay productos cargados)</option>';
+  $('mpProd').value = sel;
+  $('mpLista').innerHTML = d.pedidos.length ? d.pedidos.map(x => `<div class="rec"><div><b style="font-weight:500">${esc(x.producto)}</b><small>${esc(x.tipo)} · ${esc(x.fecha)}</small></div><span class="pill ${x.estado==='Pendiente'?'pau':x.estado==='Rechazado'?'ven':'on'}">${esc(estadoPedido(x.estado))}</span></div>`).join('') : '<p class="pmsg">Todavía no mandaste avisos.</p>';
+}
+const mTipo = () => document.querySelector('input[name=mptipo]:checked').value;
+document.querySelectorAll('input[name=mptipo]').forEach(i => i.addEventListener('change', () => { $('mpProdW').hidden = mTipo() !== 'acabo'; $('mpNomW').hidden = mTipo() !== 'nuevo'; }));
+async function comprimir(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = url; });
+    const k = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const data = c.toDataURL('image/jpeg', .8);
+    return {datos:data.split(',')[1], tipo:'image/jpeg', url:data};
+  } finally { URL.revokeObjectURL(url); }
+}
+$('mpFoto').addEventListener('change', async () => {
+  const f = $('mpFoto').files[0]; M.foto = null; $('mpPrev').hidden = true; $('mpErr').textContent = '';
+  if (!f) return;
+  try { M.foto = await comprimir(f); $('mpPrev').src = M.foto.url; $('mpPrev').hidden = false; }
+  catch (e) { $('mpErr').textContent = 'No pude leer esa foto. Probá con otra.'; }
+});
+$('mpForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('mpErr').textContent = ''; $('mpOk').textContent = '';
+  const nuevo = mTipo() === 'nuevo';
+  if (!nuevo && !$('mpProd').value) { $('mpErr').textContent = 'Elegí qué producto se terminó.'; return; }
+  if (nuevo && $('mpNom').value.trim().length < 2) { $('mpErr').textContent = 'Escribí qué producto hace falta.'; return; }
+  if (!M.foto) { $('mpErr').textContent = 'Falta la foto del producto.'; return; }
+  const btn = $('mpBtn'); btn.disabled = true; btn.textContent = 'ENVIANDO…';
+  try {
+    const r = await apiPost({action:'mani_pedido', pin:M.pin, productoId: nuevo ? '' : $('mpProd').value, producto: nuevo ? $('mpNom').value.trim() : '', detalle:$('mpDet').value.trim(), cantidad:$('mpCant').value, urgencia:$('mpUrg').value, comentario:$('mpCom').value.trim(), foto:{datos:M.foto.datos, tipo:M.foto.tipo}});
+    if (!r.ok) throw new Error(r.error);
+    $('mpForm').reset(); $('mpCant').value = 1; M.foto = null; $('mpPrev').hidden = true; $('mpProdW').hidden = false; $('mpNomW').hidden = true;
+    $('mpOk').textContent = 'Listo, le avisamos a la administradora.';
+    mCargar();
+  } catch (x) { $('mpErr').textContent = x.message === 'Failed to fetch' ? 'Sin conexión. Probá de nuevo.' : x.message; }
+  finally { btn.disabled = false; btn.textContent = 'ENVIAR AVISO'; }
+});
+function mTab(k) { $('tabMT').setAttribute('aria-selected', k === 'mt'); $('tabMP').setAttribute('aria-selected', k === 'mp'); $('vMT').hidden = k !== 'mt'; $('vMP').hidden = k !== 'mp'; }
+$('tabMT').addEventListener('click', () => mTab('mt'));
+$('tabMP').addEventListener('click', () => mTab('mp'));
+$('mSalir').addEventListener('click', () => { M.pin = ''; try { sessionStorage.removeItem('em_mpin'); } catch(e) {} $('mWrap').style.display = 'none'; $('mLogin').style.display = ''; $('mPin').value = ''; $('mSub').textContent = 'Entrá con tu PIN para ver tus turnos.'; });
+$('mLogin').addEventListener('submit', e => { e.preventDefault(); mEntrar($('mPin').value.trim()); });
 
 async function refrescarPromos() {
   try {
