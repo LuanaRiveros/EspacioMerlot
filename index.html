@@ -520,7 +520,7 @@ footer .logo .e{font-size:21px}
           <label>Categoría<input id="stCat" maxlength="40" list="stCats" placeholder="Ej: Esmaltes" autocomplete="off"></label>
           <label>Stock (unidades)<input id="stStock" inputmode="decimal" placeholder="Ej: 3,84"></label>
           <label>Avisar cuando queden<input id="stMin" inputmode="decimal" placeholder="Ej: 1"></label>
-          <label>Costo por unidad ($)<input id="stCosto" inputmode="numeric" placeholder="Ej: 8000"></label>
+          <label>Costo por unidad ($)<input id="stCosto" inputmode="decimal" placeholder="Ej: 8000 o 3,84"></label>
           <label>Rinde (servicios por unidad)<input id="stRinde" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej: 25"></label>
           <p class="nota full" style="margin:0">Ejemplo: un esmalte de $8.000 que alcanza para 25 servicios cuesta $320 por servicio. Para descartables (limas, algodón) poné el costo de lo que se usa en un turno y rinde 1.</p>
           <button class="btn" type="submit" id="stBtn">GUARDAR PRODUCTO</button>
@@ -643,7 +643,7 @@ footer .logo .e{font-size:21px}
 /* ================= CONFIGURACIÓN ================= */
 // 1) Pegá acá la URL de la aplicación web de Apps Script (termina en /exec).
 //    Si queda vacía, la página funciona en "modo prueba".
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxO1Vgr9Je0kmGsx5GneUqQzaY9kLVVMp5gi_kzCo-mP-RlxBKxXe0A4T7DKQe7Kx7G/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzz97_ejfkXAZ5IHDrOio29gYbEXd2xD868YqtAir8ek2-QyqpzNHUuwiL6LtZZsGKG/exec';
 // 2) Número de WhatsApp de la estética, con código de país y sin espacios ni signos.
 //    Ejemplo Mendoza: 5492615551234  (54 + 9 + 261 + número)
 const WHATSAPP = '5492612709772';
@@ -665,6 +665,7 @@ let C = {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pesos = n => '$' + Math.round(n).toLocaleString('es-AR');
+const pesosDec = n => { const v = Math.round((Number(n) || 0) * 100) / 100; return '$' + v.toLocaleString('es-AR', Number.isInteger(v) ? {} : {minimumFractionDigits:2, maximumFractionDigits:2}); };
 const pad = n => String(n).padStart(2,'0');
 const ymd = (y,m,d) => y + '-' + pad(m+1) + '-' + pad(d);
 const aMin = h => { const [a,b] = h.split(':'); return +a*60 + +b; };
@@ -697,7 +698,7 @@ const demo = (() => {
   const dscDemo = () => (mem.descuentos ||= []);
   const eqD = () => (mem.equipo ||= []), prD = () => (mem.productos ||= []), usD = () => (mem.usos ||= []), peD = () => (mem.pedidos ||= []), mvD = () => (mem.movs ||= []);
   const ahoraTxt = () => new Date().toLocaleString('es-AR',{timeZone:ZONA,day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  const porServ = p => p.rinde > 0 ? Math.round(p.costo / p.rinde) : 0;
+  const porServ = p => p.rinde > 0 ? Math.round(p.costo / p.rinde * 100) / 100 : 0;
   const nomM = id => eqD().find(m => m.id === id)?.nombre || '';
   const maniD = pin => { const m = eqD().find(x => x.activa && x.pin === String(pin || '').trim()); if (!m) throw new Error('PIN incorrecto'); return m; };
   const mov = (p, tipo, cant, despues, costo, det) => mvD().push({fecha:hoy(), productoId:p.id, producto:p.nombre, tipo, cant, despues, costo:costo||0, det:det||''});
@@ -793,7 +794,7 @@ const demo = (() => {
             if (L !== base) mem.horarios.push({fecha:d.fecha, dia:-1, hora:d.hora, lugares:L});
           } else {
             mem.horarios = hs.filter(h => !(!h.fecha && h.dia === Number(d.dia) && h.hora === d.hora));
-            if (L !== C.capacidad) mem.horarios.push({fecha:'', dia:Number(d.dia), hora:d.hora, lugares:L});
+            if (L !== C.capacidad) mem.horarios.push({fecha:'', dia:Number(d.dia), hora:d.hora, lugarefs:L});
           }
           save();
           return {ok:true, ocupados: d.fecha ? mem.reservas.filter(r => r.fecha === d.fecha && activa(r) && bloques(r.hora, r.termina).includes(d.hora)).length : 0};
@@ -1522,13 +1523,13 @@ function renderStock() {
     .concat(bajos.map(p => filaRep(p, `Quedan ${fmtCant(p.stock)} (avisar con ${fmtCant(p.minimo)})`)));
   $('stRep').innerHTML = rep.length ? rep.join('') : '<p class="pmsg">Nada para reponer. ✓</p>';
   const cats = {}; r.productos.forEach(p => (cats[p.categoria || 'General'] ||= []).push(p));
-  $('stLista').innerHTML = r.productos.length ? Object.keys(cats).sort().map(c => `<p class="pdia">${esc(c.toUpperCase())}</p>` + cats[c].map(p => `<div class="dc" style="${p.activo?'':'opacity:.6'}"><div><b>${esc(p.nombre)}</b>${p.bajo?'<span class="pill ven">Reponer</span>':''}${p.activo?'':'<span class="pill pau">Pausado</span>'}<small>Stock: ${fmtCant(p.stock)} · ${pesos(p.costo)} c/u · rinde ${esc(p.rinde)} → ${pesos(p.porServicio)} por servicio</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button><button type="button" class="btn b-no" data-s="editar">EDITAR</button><button type="button" class="btn b-no" data-s="${p.activo?'pausar':'activar'}">${p.activo?'PAUSAR':'ACTIVAR'}</button></div></div>`).join('')).join('') : '<p class="pmsg">Todavía no hay productos. Cargalos con "+ Producto nuevo" para que el equipo pueda marcarlos.</p>';
+  $('stLista').innerHTML = r.productos.length ? Object.keys(cats).sort().map(c => `<p class="pdia">${esc(c.toUpperCase())}</p>` + cats[c].map(p => `<div class="dc" style="${p.activo?'':'opacity:.6'}"><div><b>${esc(p.nombre)}</b>${p.bajo?'<span class="pill ven">Reponer</span>':''}${p.activo?'':'<span class="pill pau">Pausado</span>'}<small>Stock: ${fmtCant(p.stock)} · ${pesosDec(p.costo)} c/u · rinde ${esc(p.rinde)} → ${pesosDec(p.porServicio)} por servicio</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button><button type="button" class="btn b-no" data-s="editar">EDITAR</button><button type="button" class="btn b-no" data-s="${p.activo?'pausar':'activar'}">${p.activo?'PAUSAR':'ACTIVAR'}</button></div></div>`).join('')).join('') : '<p class="pmsg">Todavía no hay productos. Cargalos con "+ Producto nuevo" para que el equipo pueda marcarlos.</p>';
 }
 function stAbrir(p, pedido) {
   const f = $('stForm'); f.hidden = false; $('stErr').textContent = '';
   f.dataset.id = p?.id || ''; f.dataset.pedido = pedido?.id || '';
   $('stNom').value = p?.nombre || pedido?.producto || ''; $('stCat').value = p?.categoria || '';
-  $('stStock').value = p ? fmtCant(p.stock) : 0; $('stMin').value = p ? fmtCant(p.minimo) : 1; $('stCosto').value = p ? p.costo : ''; $('stRinde').value = p ? p.rinde : '';
+  $('stStock').value = p ? fmtCant(p.stock) : 0; $('stMin').value = p ? fmtCant(p.minimo) : 1; $('stCosto').value = p ? String(p.costo).replace('.', ',') : ''; $('stRinde').value = p ? p.rinde : '';
   $('stBtn').textContent = p ? 'GUARDAR CAMBIOS' : 'GUARDAR PRODUCTO';
   f.scrollIntoView({behavior:'smooth', block:'center'}); $('stNom').focus({preventScroll:true});
 }
@@ -1554,7 +1555,7 @@ $('vSt').addEventListener('click', async e => {
   }
   const id = box.dataset.prod, p = A.stock.productos.find(q => q.id === id), a = b.dataset.s;
   if (a === 'editar') return stAbrir(p);
-  if (a === 'reponer') { box.dataset.prev = box.innerHTML; box.innerHTML = `<div class="inl"><input inputmode="decimal" placeholder="Unidades (ej: 2,5)" data-rc aria-label="Unidades que entraron"><input inputmode="numeric" placeholder="Costo c/u (opcional)" data-rp aria-label="Costo por unidad"><button type="button" class="btn b-ok" data-s="okrep">SUMAR</button><button type="button" class="btn b-no" data-s="no">✕</button></div>`; box.querySelector('[data-rc]').focus(); return; }
+  if (a === 'reponer') { box.dataset.prev = box.innerHTML; box.innerHTML = `<div class="inl"><input inputmode="decimal" placeholder="Unidades (ej: 2,5)" data-rc aria-label="Unidades que entraron"><input inputmode="decimal" placeholder="Costo c/u (opcional)" data-rp aria-label="Costo por unidad"><button type="button" class="btn b-ok" data-s="okrep">SUMAR</button><button type="button" class="btn b-no" data-s="no">✕</button></div>`; box.querySelector('[data-rc]').focus(); return; }
   if (a === 'no') { box.innerHTML = box.dataset.prev; return; }
   b.disabled = true;
   const r = a === 'okrep' ? await apiPost({action:'admin_reponer', pin:A.pin, id, cantidad:box.querySelector('[data-rc]').value, costo:box.querySelector('[data-rp]').value})
