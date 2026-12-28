@@ -408,6 +408,14 @@ footer .logo .e{font-size:21px}
 #equipo h2{font-size:clamp(38px,5vw,56px);margin-bottom:8px}
 #equipo .sub{color:var(--suave);margin:0 0 26px}
 .salir{margin-left:auto}
+.gcat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:6px 0 4px;font-size:15px}
+.gcat .bar{grid-column:1/-1;height:6px;border-radius:99px;background:#e9e1d5;overflow:hidden}
+.gcat .bar i{display:block;height:100%;background:var(--vino);border-radius:99px}
+.gasto{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #e0d7ca;margin-bottom:8px}
+.gasto b{font-weight:500}
+.gasto small{display:block;color:#5d6b61;font-size:14px}
+.gasto .m{font-weight:500;font-size:17px;white-space:nowrap}
+.kpi.neg b{color:var(--vino)}
 .quien{margin-top:18px}
 .quien .lbl{margin:0 0 10px}
 .opts.manis{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
@@ -456,6 +464,7 @@ footer .logo .e{font-size:21px}
         <button type="button" role="tab" id="tabEq" aria-selected="false">EQUIPO</button>
         <button type="button" role="tab" id="tabSt" aria-selected="false">STOCK<span class="n" id="stN" hidden></span></button>
         <button type="button" role="tab" id="tabRent" aria-selected="false">RENTABILIDAD</button>
+        <button type="button" role="tab" id="tabGas" aria-selected="false">GASTOS</button>
         <button type="button" role="tab" id="tabDsc" aria-selected="false">DESCUENTOS</button>
       </div>
       <div class="apanel" id="vPen">
@@ -509,8 +518,8 @@ footer .logo .e{font-size:21px}
         <form class="dform" id="stForm" novalidate hidden>
           <label>Producto<input id="stNom" maxlength="80" autocomplete="off"></label>
           <label>Categoría<input id="stCat" maxlength="40" list="stCats" placeholder="Ej: Esmaltes" autocomplete="off"></label>
-          <label>Stock (unidades)<input id="stStock" type="number" min="0" step="1" inputmode="numeric"></label>
-          <label>Avisar cuando queden<input id="stMin" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej: 1"></label>
+          <label>Stock (unidades)<input id="stStock" inputmode="decimal" placeholder="Ej: 3,84"></label>
+          <label>Avisar cuando queden<input id="stMin" inputmode="decimal" placeholder="Ej: 1"></label>
           <label>Costo por unidad ($)<input id="stCosto" inputmode="numeric" placeholder="Ej: 8000"></label>
           <label>Rinde (servicios por unidad)<input id="stRinde" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej: 25"></label>
           <p class="nota full" style="margin:0">Ejemplo: un esmalte de $8.000 que alcanza para 25 servicios cuesta $320 por servicio. Para descartables (limas, algodón) poné el costo de lo que se usa en un turno y rinde 1.</p>
@@ -532,6 +541,30 @@ footer .logo .e{font-size:21px}
           <button type="button" class="chip" id="rVer">VER</button>
         </div>
         <div id="rOut"></div>
+      </div>
+      <div class="apanel" id="vGas" hidden>
+        <h3 style="font-size:30px;margin-bottom:8px">Gastos</h3>
+        <p class="pmsg">Anotá lo que pagás de la estética: sueldos y comisiones, insumos, alquiler, servicios… Las compras que cargues con "Reponer" en Stock se anotan solas como Insumos.</p>
+        <form class="dform" id="gForm" novalidate style="margin-top:16px">
+          <label>Fecha<input id="gFecha" type="date"></label>
+          <label>Categoría<select id="gCat"></select></label>
+          <label>Monto ($)<input id="gMonto" inputmode="numeric" placeholder="Ej: 150000"></label>
+          <label>Medio de pago<select id="gMedio"></select></label>
+          <label>A quién<input id="gQuien" maxlength="80" list="gQuienes" placeholder="Ej: Sofía, proveedor…" autocomplete="off"></label>
+          <label>Detalle<input id="gDet" maxlength="200" placeholder="Ej: comisión semana 1"></label>
+          <button class="btn" type="submit" id="gBtn">ANOTAR GASTO</button>
+          <p class="err full" id="gErr" role="alert" style="margin:0;color:#a3203f"></p>
+          <p class="okm full" id="gOk" role="status"></p>
+          <datalist id="gQuienes"></datalist>
+        </form>
+        <div class="periodo" id="gPer">
+          <button type="button" class="chip" data-p="mes" aria-pressed="true">ESTE MES</button>
+          <button type="button" class="chip" data-p="ant" aria-pressed="false">MES PASADO</button>
+          <button type="button" class="chip" data-p="30" aria-pressed="false">ÚLTIMOS 30 DÍAS</button>
+          <input type="date" id="gDesde" aria-label="Desde"><input type="date" id="gHasta" aria-label="Hasta">
+          <button type="button" class="chip" id="gVer">VER</button>
+        </div>
+        <div id="gOut"></div>
       </div>
       <div class="apanel" id="vDsc" hidden>
         <h3 style="font-size:30px;margin-bottom:8px">Descuentos</h3>
@@ -590,7 +623,7 @@ footer .logo .e{font-size:21px}
           <label class="full" id="mpProdW">Producto<select id="mpProd"></select></label>
           <label class="full" id="mpNomW" hidden>¿Qué producto?<input id="mpNom" maxlength="120" placeholder="Ej: Top coat mate"></label>
           <label>Marca, color o detalle<input id="mpDet" maxlength="200"></label>
-          <label>Cantidad<input id="mpCant" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+          <label>Cantidad<input id="mpCant" inputmode="decimal" value="1"></label>
           <label>Urgencia<select id="mpUrg"><option value="normal">Normal</option><option value="urgente">Urgente (me quedé sin)</option></select></label>
           <label class="full">Foto del producto (obligatoria)<input id="mpFoto" type="file" accept="image/*"><img id="mpPrev" class="fotoprev" alt="Vista previa de la foto" hidden></label>
           <label class="full">Comentario (opcional)<textarea id="mpCom" maxlength="300"></textarea></label>
@@ -610,7 +643,7 @@ footer .logo .e{font-size:21px}
 /* ================= CONFIGURACIÓN ================= */
 // 1) Pegá acá la URL de la aplicación web de Apps Script (termina en /exec).
 //    Si queda vacía, la página funciona en "modo prueba".
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwS_bgdzhnfJH5vB0GW_gN3Lu7ynrN91Gv14Wwu_rqaqSiIrbln0Gg9UMTLBPgGOpS-/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzw7rrmYy2xi2XDJJmpbOtgt1o5sfTR-vWlce8ujHb_hAW71oNbe4nHhxNrYdQpjSI_/exec';
 // 2) Número de WhatsApp de la estética, con código de país y sin espacios ni signos.
 //    Ejemplo Mendoza: 5492615551234  (54 + 9 + 261 + número)
 const WHATSAPP = '5492612709772';
@@ -655,7 +688,7 @@ const msjTurno = r => { const d = dParse(r.fecha); const cuando = (r.fecha === s
   return `¡Hola ${String(r.nombre).trim().split(/\s+/)[0]}! Te recordamos tu turno en Espacio Merlot ${cuando} a las ${r.hora} hs (${r.servicio}${r.retiro==='Sí'?' + retirado':''}). Te esperamos en ${DIRECCION}.${r.estado==='Pendiente de seña'?' Recordá que el turno se confirma con la seña.':''} Si no podés venir, avisanos por acá así le damos el lugar a otra clienta. ¡Gracias!`; };
 /* ---------- Modo prueba (sin planilla) ---------- */
 const demo = (() => {
-  let mem = {reservas:[], bloqueos:[], recordados:{}, descuentos:[], equipo:[], productos:[], usos:[], pedidos:[], movs:[], horarios:[]};
+  let mem = {reservas:[], bloqueos:[], recordados:{}, descuentos:[], equipo:[], productos:[], usos:[], pedidos:[], movs:[], horarios:[], gastos:[]};
   try { mem = Object.assign(mem, JSON.parse(localStorage.getItem('em_demo2')) || {}); } catch(e) {}
   const save = () => { try { localStorage.setItem('em_demo2', JSON.stringify(mem)); } catch(e) {} };
   const bloques = (a,b) => { const o=[]; for (let m=aMin(a); m<aMin(b); m+=C.intervalo) o.push(deMin(m)); return o; };
@@ -668,6 +701,10 @@ const demo = (() => {
   const nomM = id => eqD().find(m => m.id === id)?.nombre || '';
   const maniD = pin => { const m = eqD().find(x => x.activa && x.pin === String(pin || '').trim()); if (!m) throw new Error('PIN incorrecto'); return m; };
   const mov = (p, tipo, cant, despues, costo, det) => mvD().push({fecha:hoy(), productoId:p.id, producto:p.nombre, tipo, cant, despues, costo:costo||0, det:det||''});
+  const CATS_G = ['Sueldos y comisiones','Insumos','Alquiler','Servicios (luz, agua, internet)','Equipamiento','Publicidad','Impuestos','Mantenimiento y limpieza','Otros'];
+  const MEDIOS_G = ['Efectivo','Transferencia','Tarjeta de débito','Tarjeta de crédito','Mercado Pago'];
+  const gsD = () => (mem.gastos ||= []);
+  const gastoAuto = (detalle, monto) => { if (monto > 0) gsD().push({id:'GS-' + Date.now() + Math.random().toString(36).slice(2,5), fecha:hoy(), categoria:'Insumos', detalle, monto:Math.round(monto), medio:'', aquien:'', origen:'Stock'}); };
   const proxDia = () => { let f = sumDias(hoy(), 1); for (let i = 0; i < 10; i++) { if (C.diasLaborales.includes(dParse(f).getDay()) && !mem.bloqueos.some(b => b.fecha === f)) return f; f = sumDias(f, 1); } return sumDias(hoy(), 1); };
   const numAr = v => Number(String(v ?? '').replace(/\$/g,'').replace(/\./g,'').replace(',','.')) || 0;
   const revisar = (cod, sid, f) => {
@@ -793,31 +830,31 @@ const demo = (() => {
             pedidos: peD().filter(x => x.estado === 'Pendiente' || x.estado === 'Autorizado').slice().reverse().map(x => ({...x, stock: prD().find(p => p.id === x.productoId)?.stock}))};
         }
         if (d.action === 'admin_producto_guardar') {
-          const nombre = String(d.nombre || '').trim(), stock = Number(d.stock || 0), minimo = Number(d.minimo || 0), costo = numAr(d.costo), rinde = Math.round(Number(d.rinde));
+          const nombre = String(d.nombre || '').trim(), stock = Math.round(numDec(d.stock) * 100) / 100, minimo = Math.round(numDec(d.minimo) * 100) / 100, costo = numAr(d.costo), rinde = Math.round(Number(d.rinde));
           if (nombre.length < 2) throw new Error('Escribí el nombre del producto.');
           if (!(stock >= 0) || !(minimo >= 0)) throw new Error('Revisá stock y mínimo.');
           if (!(rinde >= 1)) throw new Error('Poné para cuántos servicios rinde (1 o más).');
           if (prD().some(p => p.nombre.toLowerCase() === nombre.toLowerCase() && p.id !== d.id)) throw new Error('Ya hay un producto con ese nombre.');
           let p;
           if (d.id) { p = prD().find(x => x.id === d.id); if (stock !== p.stock) mov(p, 'Ajuste', stock - p.stock, stock, 0, 'Corrección manual'); Object.assign(p, {nombre, categoria:d.categoria || 'General', stock, minimo, costo, rinde}); }
-          else { p = {id:'PR-' + Date.now(), nombre, categoria:d.categoria || 'General', stock, minimo, costo, rinde, activo:true}; prD().push(p); mov(p, 'Alta', stock, stock, stock * costo); }
+          else { p = {id:'PR-' + Date.now(), nombre, categoria:d.categoria || 'General', stock, minimo, costo, rinde, activo:true}; prD().push(p); mov(p, 'Alta', stock, stock, stock * costo); gastoAuto('Compra: ' + nombre + ' x' + stock, stock * costo); }
           if (d.pedidoId) { const x = peD().find(q => q.id === d.pedidoId); if (x) { x.estado = 'Autorizado'; x.productoId = p.id; } }
           save(); return {ok:true, id:p.id};
         }
         if (d.action === 'admin_producto_estado') { const p = prD().find(x => x.id === d.id); if (p) p.activo = !!d.activo; save(); return {ok:true}; }
         if (d.action === 'admin_reponer') {
-          const p = prD().find(x => x.id === d.id), cant = Number(d.cantidad);
+          const p = prD().find(x => x.id === d.id), cant = Math.round(numDec(d.cantidad) * 100) / 100;
           if (!p) throw new Error('No encontré ese producto.');
           if (!(cant > 0)) throw new Error('Poné cuántas unidades entraron.');
           if (numAr(d.costo) > 0) p.costo = numAr(d.costo);
-          p.stock += cant; mov(p, 'Reposición', cant, p.stock, cant * p.costo);
+          p.stock = Math.round((p.stock + cant) * 100) / 100; mov(p, 'Reposición', cant, p.stock, cant * p.costo); gastoAuto('Reposición: ' + p.nombre + ' x' + cant, cant * p.costo);
           peD().filter(x => x.productoId === p.id && x.estado === 'Autorizado').forEach(x => x.estado = 'Repuesto');
           save(); return {ok:true, stock:p.stock};
         }
         if (d.action === 'admin_pedido') {
           const x = peD().find(q => q.id === d.id); if (!x || x.estado !== 'Pendiente') throw new Error('Ese pedido ya fue resuelto.');
           if (d.accion === 'rechazar') x.estado = 'Rechazado';
-          else { const p = prD().find(q => q.id === x.productoId); if (p) { const n = Math.max(0, p.stock - Math.max(1, Number(x.cantidad) || 1)); mov(p, 'Baja (se terminó)', n - p.stock, n, 0); p.stock = n; } x.estado = 'Autorizado'; }
+          else { const p = prD().find(q => q.id === x.productoId); if (p) { const q = numDec(x.cantidad), n = Math.max(0, Math.round((p.stock - (q > 0 ? q : 1)) * 100) / 100); mov(p, 'Baja (se terminó)', n - p.stock, n, 0); p.stock = n; } x.estado = 'Autorizado'; }
           save(); return {ok:true};
         }
         if (d.action === 'admin_rentabilidad') {
@@ -832,12 +869,31 @@ const demo = (() => {
           });
           const cerrar = o => Object.assign(o, {margen:o.ingresos - o.costo, costoProm: o.conUso ? Math.round(o.costo / o.conUso) : 0, margenPct: o.ingresosConUso ? Math.round((o.ingresosConUso - o.costo) / o.ingresosConUso * 100) : null});
           const orden = o => Object.values(o).map(cerrar).sort((a,b) => b.ingresos - a.ingresos);
-          return {ok:true, resumen:cerrar(res), compras: mvD().filter(m => m.fecha >= d.desde && m.fecha <= d.hasta && (m.tipo === 'Reposición' || m.tipo === 'Alta')).reduce((a,m) => a + m.costo, 0),
+          const gs = gsD().filter(g => g.fecha >= d.desde && g.fecha <= d.hasta), gcat = {};
+          gs.forEach(g => gcat[g.categoria] = (gcat[g.categoria] || 0) + g.monto);
+          const gastos = gs.reduce((a,g) => a + g.monto, 0);
+          return {ok:true, resumen:cerrar(res), compras: gcat['Insumos'] || 0, gastos, resultado: res.ingresos - gastos, gastosPorCategoria: Object.entries(gcat).map(([nombre, monto]) => ({nombre, monto})).sort((a,b) => b.monto - a.monto),
             porTecnica:orden(tec), porManicurista:orden(man), porProducto:Object.values(prod).sort((a,b) => b.costo - a.costo), sinUso:sinUso.slice(0,40), sinUsoTotal:sinUso.length};
         }
         if (d.action === 'admin_datos') return {ok:true, bloqueos: mem.bloqueos.filter(b => b.fecha>=d.desde && b.fecha<=d.hasta), reservas: mem.reservas.filter(r => r.fecha>=d.desde && r.fecha<=d.hasta), estados:['Pendiente de seña','Confirmada','Cancelada','Asistió','No vino'], horarios:(mem.horarios || []).filter(h => !h.fecha || (h.fecha >= d.desde && h.fecha <= d.hasta)), equipo: eqD().map(m => ({id:m.id, nombre:m.nombre, activa:m.activa}))};
         if (d.action === 'admin_bloquear') { if (!mem.bloqueos.some(b => b.fecha === d.fecha)) mem.bloqueos.push({fecha:d.fecha, motivo:d.motivo || 'Cerrado'}); save(); return {ok:true}; }
         if (d.action === 'admin_desbloquear') { mem.bloqueos = mem.bloqueos.filter(b => b.fecha !== d.fecha); save(); return {ok:true}; }
+        if (d.action === 'admin_gastos') {
+          const lista = gsD().filter(g => g.fecha >= d.desde && g.fecha <= d.hasta).slice().sort((a,b) => b.fecha.localeCompare(a.fecha)), cat = {};
+          lista.forEach(g => cat[g.categoria] = (cat[g.categoria] || 0) + g.monto);
+          return {ok:true, lista, total: lista.reduce((a,g) => a + g.monto, 0), porCategoria: Object.entries(cat).map(([nombre, monto]) => ({nombre, monto})).sort((a,b) => b.monto - a.monto),
+            categorias:CATS_G, medios:MEDIOS_G, sugeridos:[...new Set(eqD().map(m => m.nombre).concat(gsD().map(g => g.aquien)).filter(Boolean))]};
+        }
+        if (d.action === 'admin_gasto_guardar') {
+          const monto = Math.round(numAr(d.monto));
+          if (!d.fecha) throw new Error('Elegí la fecha del pago.');
+          if (!CATS_G.includes(d.categoria)) throw new Error('Elegí una categoría.');
+          if (!(monto > 0)) throw new Error('Poné el monto que pagaste.');
+          if (!String(d.detalle || '').trim() && !String(d.aquien || '').trim()) throw new Error('Escribí un detalle o a quién le pagaste.');
+          gsD().push({id:'GS-' + Date.now(), fecha:d.fecha, categoria:d.categoria, detalle:d.detalle || '', monto, medio:d.medio || '', aquien:d.aquien || '', origen:'Manual'});
+          save(); return {ok:true};
+        }
+        if (d.action === 'admin_gasto_borrar') { mem.gastos = gsD().filter(g => g.id !== d.id); save(); return {ok:true}; }
         if (d.action === 'admin_pago') {
           const r = mem.reservas.find(x => x.id === d.id); if (!r) throw new Error('No encontré esa reserva');
           const ab = numAr(d.abonado), nc = d.noCobrar ? (String(d.motivo || '').trim() || 'Sí') : '';
@@ -917,6 +973,8 @@ const duracion = () => (servActual()?.minutos || C.intervalo) + (S.retiro ? C.re
 const total = () => (servActual()?.precio || 0) - rebaja() + (S.retiro ? C.retiro.precio : 0);
 
 const bloquesH = (a,b) => { const o=[]; for (let m=aMin(a); m<aMin(b); m+=C.intervalo) o.push(deMin(m)); return o; };
+const numDec = v => { const t = String(v ?? '').trim().replace(/\s/g,''); if (t === '') return 0; return Number(/,/.test(t) ? t.replace(/\./g,'').replace(',', '.') : t); };
+const fmtCant = n => (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('es-AR', {maximumFractionDigits:2});
 const slotsDia = () => { const o = []; for (let t = aMin(C.horaInicio); t + C.intervalo <= aMin(C.horaFin); t += C.intervalo) o.push(deMin(t)); return o; };
 const limDia = (f, reglas) => { const o = {}, w = dParse(f).getDay(); (reglas || []).filter(h => !h.fecha && h.dia === w).forEach(h => o[h.hora] = {n:h.lugares, fijo:true}); (reglas || []).filter(h => h.fecha === f).forEach(h => o[h.hora] = {n:h.lugares, fijo:false}); return o; };
 const optLugares = sel => Array.from({length: C.capacidad + 1}, (_, n) => `<option value="${n}" ${n===sel?'selected':''}>${n===0 ? 'Cerrado' : n===C.capacidad ? 'Normal (' + n + ')' : n===1 ? '1 lugar' : n + ' lugares'}</option>`).join('');
@@ -1136,7 +1194,7 @@ async function entrar(pin, silencioso) {
   }
 }
 function tab(cual) {
-  [['pen','tabPen','vPen'],['ag','tabAg','vAg'],['avi','tabAvi','vAvi'],['rec','tabRec','vRec'],['eq','tabEq','vEq'],['st','tabSt','vSt'],['rent','tabRent','vRent'],['dsc','tabDsc','vDsc']].forEach(([k,t,v]) => { $(t).setAttribute('aria-selected', k === cual); $(v).hidden = k !== cual; });
+  [['pen','tabPen','vPen'],['ag','tabAg','vAg'],['avi','tabAvi','vAvi'],['rec','tabRec','vRec'],['eq','tabEq','vEq'],['st','tabSt','vSt'],['rent','tabRent','vRent'],['gas','tabGas','vGas'],['dsc','tabDsc','vDsc']].forEach(([k,t,v]) => { $(t).setAttribute('aria-selected', k === cual); $(v).hidden = k !== cual; });
   if (cual === 'rec') cargarRecordatorios();
   if (cual === 'pen') cargarPendientes();
   if (cual === 'ag') cargarAdmin();
@@ -1145,12 +1203,13 @@ function tab(cual) {
   if (cual === 'eq') cargarEquipo();
   if (cual === 'st') cargarStock();
   if (cual === 'rent') { if (!$('rDesde').value) periodo('mes'); else cargarRent(); }
+  if (cual === 'gas') { if (!$('gDesde').value) { $('gFecha').value = hoy(); gPeriodo('mes'); } else cargarGastos(); }
 }
 $('tabPen').addEventListener('click', () => tab('pen'));
 $('tabAg').addEventListener('click', () => tab('ag'));
 $('tabRec').addEventListener('click', () => tab('rec'));
 $('tabDsc').addEventListener('click', () => tab('dsc'));
-['Avi','Eq','St','Rent'].forEach(k => $('tab' + k).addEventListener('click', () => tab(k.toLowerCase())));
+['Avi','Eq','St','Rent','Gas'].forEach(k => $('tab' + k).addEventListener('click', () => tab(k.toLowerCase())));
 
 /* Descuentos */
 async function cargarDescuentos() {
@@ -1457,19 +1516,19 @@ function renderStock() {
   const bajos = r.productos.filter(p => p.bajo && !aut.some(x => x.productoId === p.id));
   $('stN').hidden = !pend.length; $('stN').textContent = pend.length;
   $('stCats').innerHTML = r.categorias.map(c => `<option value="${esc(c)}">`).join('');
-  $('stPed').innerHTML = pend.length ? pend.map(x => `<div class="ped"><div class="foto">${x.mini ? `<a href="${esc(x.foto || x.mini)}" target="_blank" rel="noopener"><img src="${esc(x.mini)}" alt="Foto de ${esc(x.producto)}" loading="lazy" referrerpolicy="no-referrer"></a>` : 'Sin foto'}</div><div><b>${esc(x.producto)}</b> <span class="pill ${x.tipo==='Se acabó'?'pau':'on'}">${esc(x.tipo)}</span>${x.urgencia==='Urgente'?'<span class="pill ven">Urgente</span>':''}<small>${esc(x.empleada)} · ${esc(x.fecha)} · cantidad ${esc(x.cantidad)}${x.productoId && x.stock != null ? ' · en stock: ' + esc(x.stock) : ''}</small>${x.detalle?`<small>${esc(x.detalle)}</small>`:''}${x.comentario?`<small>“${esc(x.comentario)}”</small>`:''}<div class="acc" data-ped="${esc(x.id)}">${x.tipo==='Se acabó' && x.productoId ? '<button type="button" class="btn b-ok" data-p="autorizar">AUTORIZAR BAJA</button>' : '<button type="button" class="btn b-ok" data-p="cargar">CARGAR COMO PRODUCTO</button>'}<button type="button" class="btn b-no" data-p="rechazar">RECHAZAR</button></div></div></div>`).join('') : '<p class="pmsg">No hay avisos nuevos del equipo.</p>';
+  $('stPed').innerHTML = pend.length ? pend.map(x => `<div class="ped"><div class="foto">${x.mini ? `<a href="${esc(x.foto || x.mini)}" target="_blank" rel="noopener"><img src="${esc(x.mini)}" alt="Foto de ${esc(x.producto)}" loading="lazy" referrerpolicy="no-referrer"></a>` : 'Sin foto'}</div><div><b>${esc(x.producto)}</b> <span class="pill ${x.tipo==='Se acabó'?'pau':'on'}">${esc(x.tipo)}</span>${x.urgencia==='Urgente'?'<span class="pill ven">Urgente</span>':''}<small>${esc(x.empleada)} · ${esc(x.fecha)} · cantidad ${esc(x.cantidad)}${x.productoId && x.stock != null ? ' · en stock: ' + fmtCant(x.stock) : ''}</small>${x.detalle?`<small>${esc(x.detalle)}</small>`:''}${x.comentario?`<small>“${esc(x.comentario)}”</small>`:''}<div class="acc" data-ped="${esc(x.id)}">${x.tipo==='Se acabó' && x.productoId ? '<button type="button" class="btn b-ok" data-p="autorizar">AUTORIZAR BAJA</button>' : '<button type="button" class="btn b-ok" data-p="cargar">CARGAR COMO PRODUCTO</button>'}<button type="button" class="btn b-no" data-p="rechazar">RECHAZAR</button></div></div></div>`).join('') : '<p class="pmsg">No hay avisos nuevos del equipo.</p>';
   const filaRep = (p, motivo) => `<div class="dc"><div><b>${esc(p ? p.nombre : '')}</b><small>${motivo}</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button></div></div>`;
-  const rep = aut.map(x => { const p = r.productos.find(q => q.id === x.productoId); return p ? filaRep(p, `Avisó ${esc(x.empleada)} el ${esc(x.fecha.split(/[ ,]/)[0])} · quedan ${esc(p.stock)}`) : `<div class="dc"><div><b>${esc(x.producto)}</b><small>Autorizado, sin producto en el stock</small></div></div>`; })
-    .concat(bajos.map(p => filaRep(p, `Quedan ${esc(p.stock)} (avisar con ${esc(p.minimo)})`)));
+  const rep = aut.map(x => { const p = r.productos.find(q => q.id === x.productoId); return p ? filaRep(p, `Avisó ${esc(x.empleada)} el ${esc(x.fecha.split(/[ ,]/)[0])} · quedan ${fmtCant(p.stock)}`) : `<div class="dc"><div><b>${esc(x.producto)}</b><small>Autorizado, sin producto en el stock</small></div></div>`; })
+    .concat(bajos.map(p => filaRep(p, `Quedan ${fmtCant(p.stock)} (avisar con ${fmtCant(p.minimo)})`)));
   $('stRep').innerHTML = rep.length ? rep.join('') : '<p class="pmsg">Nada para reponer. ✓</p>';
   const cats = {}; r.productos.forEach(p => (cats[p.categoria || 'General'] ||= []).push(p));
-  $('stLista').innerHTML = r.productos.length ? Object.keys(cats).sort().map(c => `<p class="pdia">${esc(c.toUpperCase())}</p>` + cats[c].map(p => `<div class="dc" style="${p.activo?'':'opacity:.6'}"><div><b>${esc(p.nombre)}</b>${p.bajo?'<span class="pill ven">Reponer</span>':''}${p.activo?'':'<span class="pill pau">Pausado</span>'}<small>Stock: ${esc(p.stock)} · ${pesos(p.costo)} c/u · rinde ${esc(p.rinde)} → ${pesos(p.porServicio)} por servicio</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button><button type="button" class="btn b-no" data-s="editar">EDITAR</button><button type="button" class="btn b-no" data-s="${p.activo?'pausar':'activar'}">${p.activo?'PAUSAR':'ACTIVAR'}</button></div></div>`).join('')).join('') : '<p class="pmsg">Todavía no hay productos. Cargalos con "+ Producto nuevo" para que el equipo pueda marcarlos.</p>';
+  $('stLista').innerHTML = r.productos.length ? Object.keys(cats).sort().map(c => `<p class="pdia">${esc(c.toUpperCase())}</p>` + cats[c].map(p => `<div class="dc" style="${p.activo?'':'opacity:.6'}"><div><b>${esc(p.nombre)}</b>${p.bajo?'<span class="pill ven">Reponer</span>':''}${p.activo?'':'<span class="pill pau">Pausado</span>'}<small>Stock: ${fmtCant(p.stock)} · ${pesos(p.costo)} c/u · rinde ${esc(p.rinde)} → ${pesos(p.porServicio)} por servicio</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button><button type="button" class="btn b-no" data-s="editar">EDITAR</button><button type="button" class="btn b-no" data-s="${p.activo?'pausar':'activar'}">${p.activo?'PAUSAR':'ACTIVAR'}</button></div></div>`).join('')).join('') : '<p class="pmsg">Todavía no hay productos. Cargalos con "+ Producto nuevo" para que el equipo pueda marcarlos.</p>';
 }
 function stAbrir(p, pedido) {
   const f = $('stForm'); f.hidden = false; $('stErr').textContent = '';
   f.dataset.id = p?.id || ''; f.dataset.pedido = pedido?.id || '';
   $('stNom').value = p?.nombre || pedido?.producto || ''; $('stCat').value = p?.categoria || '';
-  $('stStock').value = p ? p.stock : 0; $('stMin').value = p ? p.minimo : 1; $('stCosto').value = p ? p.costo : ''; $('stRinde').value = p ? p.rinde : '';
+  $('stStock').value = p ? fmtCant(p.stock) : 0; $('stMin').value = p ? fmtCant(p.minimo) : 1; $('stCosto').value = p ? p.costo : ''; $('stRinde').value = p ? p.rinde : '';
   $('stBtn').textContent = p ? 'GUARDAR CAMBIOS' : 'GUARDAR PRODUCTO';
   f.scrollIntoView({behavior:'smooth', block:'center'}); $('stNom').focus({preventScroll:true});
 }
@@ -1495,7 +1554,7 @@ $('vSt').addEventListener('click', async e => {
   }
   const id = box.dataset.prod, p = A.stock.productos.find(q => q.id === id), a = b.dataset.s;
   if (a === 'editar') return stAbrir(p);
-  if (a === 'reponer') { box.dataset.prev = box.innerHTML; box.innerHTML = `<div class="inl"><input type="number" min="1" step="1" inputmode="numeric" placeholder="Unidades" data-rc aria-label="Unidades que entraron"><input inputmode="numeric" placeholder="Costo c/u (opcional)" data-rp aria-label="Costo por unidad"><button type="button" class="btn b-ok" data-s="okrep">SUMAR</button><button type="button" class="btn b-no" data-s="no">✕</button></div>`; box.querySelector('[data-rc]').focus(); return; }
+  if (a === 'reponer') { box.dataset.prev = box.innerHTML; box.innerHTML = `<div class="inl"><input inputmode="decimal" placeholder="Unidades (ej: 2,5)" data-rc aria-label="Unidades que entraron"><input inputmode="numeric" placeholder="Costo c/u (opcional)" data-rp aria-label="Costo por unidad"><button type="button" class="btn b-ok" data-s="okrep">SUMAR</button><button type="button" class="btn b-no" data-s="no">✕</button></div>`; box.querySelector('[data-rc]').focus(); return; }
   if (a === 'no') { box.innerHTML = box.dataset.prev; return; }
   b.disabled = true;
   const r = a === 'okrep' ? await apiPost({action:'admin_reponer', pin:A.pin, id, cantidad:box.querySelector('[data-rc]').value, costo:box.querySelector('[data-rp]').value})
@@ -1505,12 +1564,16 @@ $('vSt').addEventListener('click', async e => {
 });
 
 /* Rentabilidad */
-function periodo(k) {
+function rango(k) {
   const h = hoy(), [y, m] = h.split('-').map(Number);
   let d1, d2 = h;
   if (k === 'mes') d1 = ymd(y, m-1, 1);
   if (k === 'ant') { const pm = m === 1 ? 11 : m-2, py = m === 1 ? y-1 : y; d1 = ymd(py, pm, 1); d2 = ymd(py, pm, finMes(py, pm)); }
   if (k === '30') d1 = sumDias(h, -29);
+  return [d1, d2];
+}
+function periodo(k) {
+  const [d1, d2] = rango(k);
   $('rDesde').value = d1; $('rHasta').value = d2;
   document.querySelectorAll('#rPer [data-p]').forEach(c => c.setAttribute('aria-pressed', c.dataset.p === k));
   cargarRent();
@@ -1524,17 +1587,65 @@ async function cargarRent() {
     if (!r.ok) throw new Error(r.error);
     const x = r.resumen, pct = v => v == null ? '—' : v + '%';
     const kpi = (k, v) => `<div class="kpi"><small>${k}</small><b>${v}</b></div>`;
-    let h = `<div class="kpis">${kpi('TURNOS', x.turnos)}${kpi('INGRESOS', pesos(x.ingresos))}${kpi('COSTO INSUMOS', pesos(x.costo))}${kpi('MARGEN', pesos(x.margen))}${kpi('MARGEN %', pct(x.margenPct))}${kpi('COMPRAS DE INSUMOS', pesos(r.compras))}</div>`;
+    let h = `<div class="kpis">${kpi('TURNOS', x.turnos)}${kpi('INGRESOS', pesos(x.ingresos))}${kpi('INSUMOS USADOS', pesos(x.costo))}${kpi('MARGEN POR TURNO', pct(x.margenPct))}${kpi('GASTOS', pesos(r.gastos || 0))}<div class="kpi ${(r.resultado ?? 0) < 0 ? 'neg' : ''}"><small>RESULTADO</small><b>${(r.resultado ?? x.ingresos) < 0 ? '−' + pesos(-(r.resultado)) : pesos(r.resultado ?? x.ingresos)}</b></div></div><p class="nota" style="margin:2px 0 8px">Resultado = ingresos de turnos − gastos anotados en el período. El margen por turno descuenta solo los insumos que usaron.</p>`;
     if (r.sinUsoTotal) h += `<div class="aviso"><span>${r.sinUsoTotal} turno${r.sinUsoTotal==1?'':'s'} sin cargar lo que se usó. El margen % se calcula solo con los turnos que tienen los insumos cargados.</span></div>`;
     if (!x.turnos) h += '<p class="pmsg">No hay turnos confirmados o asistidos en estas fechas.</p>';
     const tabla = (cab, filas) => `<div class="twrap"><table class="tabla"><thead><tr>${cab.map((c,i) => `<th class="${i?'n':''}">${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map((c,i) => `<td class="${i?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     if (r.porTecnica.length) h += '<p class="h4">POR TÉCNICA</p>' + tabla(['Técnica','Turnos','Ingresos','Insumos por turno','Margen %'], r.porTecnica.map(t => [esc(t.nombre), t.turnos, pesos(t.ingresos), t.conUso ? pesos(t.costoProm) : '—', pct(t.margenPct)]));
     if (r.porManicurista.length) h += '<p class="h4">POR MANICURISTA</p>' + tabla(['Nombre','Turnos','Ingresos','Cargó insumos','Costo insumos'], r.porManicurista.map(t => [esc(t.nombre), t.turnos, pesos(t.ingresos), t.conUso + ' de ' + t.turnos, pesos(t.costo)]));
+    if ((r.gastosPorCategoria || []).length) h += '<p class="h4">GASTOS POR CATEGORÍA</p>' + tabla(['Categoría','Monto'], r.gastosPorCategoria.map(g => [esc(g.nombre), pesos(g.monto)]));
     if (r.porProducto.length) h += '<p class="h4">PRODUCTOS MÁS USADOS</p>' + tabla(['Producto','Veces','Costo'], r.porProducto.map(t => [esc(t.nombre), t.usos, pesos(t.costo)]));
     if (r.sinUso.length) h += '<p class="h4">TURNOS SIN INSUMOS CARGADOS</p>' + r.sinUso.map(t => `<div class="rec"><div><b style="font-weight:500">${fCorta(t.fecha)} ${esc(t.hora)} · ${esc(t.nombre)}</b><small>${esc(t.servicio)} · ${esc(t.mani)}</small></div></div>`).join('');
     out.innerHTML = h;
   } catch (e) { out.innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
 }
+
+/* Gastos */
+function gPeriodo(k) {
+  const [d1, d2] = rango(k); $('gDesde').value = d1; $('gHasta').value = d2;
+  document.querySelectorAll('#gPer [data-p]').forEach(c => c.setAttribute('aria-pressed', c.dataset.p === k));
+  cargarGastos();
+}
+$('gPer').addEventListener('click', e => { const c = e.target.closest('[data-p]'); if (c) gPeriodo(c.dataset.p); });
+$('gVer').addEventListener('click', () => { document.querySelectorAll('#gPer [data-p]').forEach(c => c.setAttribute('aria-pressed', 'false')); cargarGastos(); });
+async function cargarGastos() {
+  const out = $('gOut'); out.innerHTML = '<p class="pmsg">Cargando…</p>';
+  try {
+    const r = await apiPost({action:'admin_gastos', pin:A.pin, desde:$('gDesde').value, hasta:$('gHasta').value});
+    if (!r.ok) throw new Error(r.error);
+    if (!$('gCat').options.length) {
+      $('gCat').innerHTML = '<option value="">Elegí…</option>' + r.categorias.map(c => `<option>${esc(c)}</option>`).join('');
+      $('gMedio').innerHTML = '<option value="">—</option>' + r.medios.map(c => `<option>${esc(c)}</option>`).join('');
+    }
+    $('gQuienes').innerHTML = r.sugeridos.map(x => `<option value="${esc(x)}">`).join('');
+    A.gastos = r.lista;
+    const max = Math.max(1, ...r.porCategoria.map(c => c.monto));
+    let h = `<div class="kpis"><div class="kpi"><small>TOTAL GASTADO</small><b>${pesos(r.total)}</b></div><div class="kpi"><small>PAGOS</small><b>${r.lista.length}</b></div></div>`;
+    if (r.porCategoria.length) h += '<p class="h4">POR CATEGORÍA</p>' + r.porCategoria.map(c => `<div class="gcat"><span>${esc(c.nombre)}</span><b style="font-weight:500">${pesos(c.monto)}</b><span class="bar"><i style="width:${Math.round(c.monto / max * 100)}%"></i></span></div>`).join('');
+    h += '<p class="h4">DETALLE</p>' + (r.lista.length ? r.lista.map(g => `<div class="gasto"><div><b>${esc(g.detalle || g.aquien || g.categoria)}</b><small>${fCorta(g.fecha)} · ${esc(g.categoria)}${g.aquien && g.detalle ? ' · ' + esc(g.aquien) : ''}${g.medio ? ' · ' + esc(g.medio) : ''}${g.origen === 'Stock' ? ' · desde Stock' : ''}</small></div><div class="acc" data-g="${esc(g.id)}" style="align-items:center"><span class="m">${pesos(g.monto)}</span><button type="button" class="btn b-no" data-gb="borrar">BORRAR</button></div></div>`).join('') : '<p class="pmsg">No hay gastos anotados en estas fechas.</p>');
+    out.innerHTML = h;
+  } catch (e) { out.innerHTML = `<p class="aerr">${esc(e.message)}</p>`; }
+}
+$('gForm').addEventListener('submit', async e => {
+  e.preventDefault(); $('gErr').textContent = ''; $('gOk').textContent = '';
+  const btn = $('gBtn'); btn.disabled = true;
+  const r = await apiPost({action:'admin_gasto_guardar', pin:A.pin, fecha:$('gFecha').value, categoria:$('gCat').value, monto:$('gMonto').value, medio:$('gMedio').value, aquien:$('gQuien').value.trim(), detalle:$('gDet').value.trim()});
+  btn.disabled = false;
+  if (!r.ok) { $('gErr').textContent = r.error; return; }
+  $('gMonto').value = ''; $('gQuien').value = ''; $('gDet').value = '';
+  $('gOk').textContent = 'Gasto anotado ✓';
+  cargarGastos();
+});
+$('gOut').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-gb]'); if (!b) return;
+  const box = b.closest('.acc'), id = box.dataset.g;
+  if (b.dataset.gb === 'borrar') { box.dataset.prev = box.innerHTML; box.innerHTML = '<span class="seguro">¿Borrar este gasto?</span><button type="button" class="btn b-si" data-gb="si">SÍ</button><button type="button" class="btn b-no" data-gb="no">NO</button>'; return; }
+  if (b.dataset.gb === 'no') { box.innerHTML = box.dataset.prev; return; }
+  box.querySelectorAll('button').forEach(x => x.disabled = true);
+  const r = await apiPost({action:'admin_gasto_borrar', pin:A.pin, id});
+  if (!r.ok) { box.insertAdjacentHTML('beforeend', `<p class="aerr">${esc(r.error)}</p>`); return; }
+  cargarGastos();
+});
 
 /* ---------- Portal del equipo (#equipo) ---------- */
 const M = {pin:'', datos:null, abierto:null, foto:null};
@@ -1674,5 +1785,4 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 }
 </script>
 </body>
-</html>
 </html>
