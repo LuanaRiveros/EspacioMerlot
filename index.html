@@ -521,7 +521,7 @@ footer .logo .e{font-size:21px}
           <label>Stock (unidades)<input id="stStock" inputmode="decimal" placeholder="Ej: 3,84"></label>
           <label>Avisar cuando queden<input id="stMin" inputmode="decimal" placeholder="Ej: 1"></label>
           <label>Costo por unidad ($)<input id="stCosto" inputmode="decimal" placeholder="Ej: 8000 o 3,84"></label>
-          <label>Rinde (servicios por unidad)<input id="stRinde" type="number" min="1" step="1" inputmode="numeric" placeholder="Ej: 25"></label>
+          <label>Rinde (servicios por unidad)<input id="stRinde" inputmode="decimal" placeholder="Ej: 25 o 12,5"></label>
           <p class="nota full" style="margin:0">Ejemplo: un esmalte de $8.000 que alcanza para 25 servicios cuesta $320 por servicio. Para descartables (limas, algodón) poné el costo de lo que se usa en un turno y rinde 1.</p>
           <button class="btn" type="submit" id="stBtn">GUARDAR PRODUCTO</button>
           <button class="btn b-no" type="button" id="stCancel">CANCELAR</button>
@@ -548,7 +548,7 @@ footer .logo .e{font-size:21px}
         <form class="dform" id="gForm" novalidate style="margin-top:16px">
           <label>Fecha<input id="gFecha" type="date"></label>
           <label>Categoría<select id="gCat"></select></label>
-          <label>Monto ($)<input id="gMonto" inputmode="numeric" placeholder="Ej: 150000"></label>
+          <label>Monto ($)<input id="gMonto" inputmode="decimal" placeholder="Ej: 150000"></label>
           <label>Medio de pago<select id="gMedio"></select></label>
           <label>A quién<input id="gQuien" maxlength="80" list="gQuienes" placeholder="Ej: Sofía, proveedor…" autocomplete="off"></label>
           <label>Detalle<input id="gDet" maxlength="200" placeholder="Ej: comisión semana 1"></label>
@@ -643,7 +643,7 @@ footer .logo .e{font-size:21px}
 /* ================= CONFIGURACIÓN ================= */
 // 1) Pegá acá la URL de la aplicación web de Apps Script (termina en /exec).
 //    Si queda vacía, la página funciona en "modo prueba".
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzz97_ejfkXAZ5IHDrOio29gYbEXd2xD868YqtAir8ek2-QyqpzNHUuwiL6LtZZsGKG/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzB7PHh2l2yJo8_7a3uu9Fs4QQf7FbyipbMVjK7dAfLRkpWYV8G6V1mVxN2gJlLRX4n/exec';
 // 2) Número de WhatsApp de la estética, con código de país y sin espacios ni signos.
 //    Ejemplo Mendoza: 5492615551234  (54 + 9 + 261 + número)
 const WHATSAPP = '5492612709772';
@@ -831,10 +831,10 @@ const demo = (() => {
             pedidos: peD().filter(x => x.estado === 'Pendiente' || x.estado === 'Autorizado').slice().reverse().map(x => ({...x, stock: prD().find(p => p.id === x.productoId)?.stock}))};
         }
         if (d.action === 'admin_producto_guardar') {
-          const nombre = String(d.nombre || '').trim(), stock = Math.round(numDec(d.stock) * 100) / 100, minimo = Math.round(numDec(d.minimo) * 100) / 100, costo = numAr(d.costo), rinde = Math.round(Number(d.rinde));
+          const nombre = String(d.nombre || '').trim(), stock = Math.round(numDec(d.stock) * 100) / 100, minimo = Math.round(numDec(d.minimo) * 100) / 100, costo = numAr(d.costo), rinde = Math.round(numDec(d.rinde) * 100) / 100;
           if (nombre.length < 2) throw new Error('Escribí el nombre del producto.');
           if (!(stock >= 0) || !(minimo >= 0)) throw new Error('Revisá stock y mínimo.');
-          if (!(rinde >= 1)) throw new Error('Poné para cuántos servicios rinde (1 o más).');
+          if (!(rinde > 0)) throw new Error('Poné para cuántos servicios rinde (puede tener coma, ej: 12,5).');
           if (prD().some(p => p.nombre.toLowerCase() === nombre.toLowerCase() && p.id !== d.id)) throw new Error('Ya hay un producto con ese nombre.');
           let p;
           if (d.id) { p = prD().find(x => x.id === d.id); if (stock !== p.stock) mov(p, 'Ajuste', stock - p.stock, stock, 0, 'Corrección manual'); Object.assign(p, {nombre, categoria:d.categoria || 'General', stock, minimo, costo, rinde}); }
@@ -1278,7 +1278,7 @@ function pagoPrev(f) {
 function pagoForm(r) {
   return `<div class="acc"><button type="button" class="btn b-no" data-pg="abrir" data-id="${esc(r.id)}">REGISTRAR PAGO</button></div>
   <div class="pagof" data-pago="${esc(r.id)}" hidden>
-    <label>Abonó ($)<input inputmode="numeric" data-ab value="${Number(r.abonado) ? esc(r.abonado) : ''}" placeholder="Ej: 10000"></label>
+    <label>Abonó ($)<input inputmode="decimal" data-ab value="${Number(r.abonado) ? esc(r.abonado) : ''}" placeholder="Ej: 10000"></label>
     <label data-dw ${r.noCobrar ? 'hidden' : ''}>Descuento<span class="dsc"><input inputmode="decimal" data-dv value="${esc(descValorDe(r))}" placeholder="Ej: 10"><select data-dt aria-label="Tipo de descuento"><option value="pct" ${descTipoDe(r)==='pct'?'selected':''}>%</option><option value="monto" ${descTipoDe(r)==='monto'?'selected':''}>$</option></select></span></label>
     <label data-dw ${r.noCobrar ? 'hidden' : ''}>Motivo del descuento<input data-dm maxlength="80" value="${esc(descMotivoDe(r))}" placeholder="Ej: clienta frecuente"></label>
     <p class="prev full" data-prev data-base="${(Number(r.total) || 0) + (Number(r.descManual) || 0)}"></p>
@@ -1528,13 +1528,13 @@ function renderStock() {
     .concat(bajos.map(p => filaRep(p, `Quedan ${fmtCant(p.stock)} (avisar con ${fmtCant(p.minimo)})`)));
   $('stRep').innerHTML = rep.length ? rep.join('') : '<p class="pmsg">Nada para reponer. ✓</p>';
   const cats = {}; r.productos.forEach(p => (cats[p.categoria || 'General'] ||= []).push(p));
-  $('stLista').innerHTML = r.productos.length ? Object.keys(cats).sort().map(c => `<p class="pdia">${esc(c.toUpperCase())}</p>` + cats[c].map(p => `<div class="dc" style="${p.activo?'':'opacity:.6'}"><div><b>${esc(p.nombre)}</b>${p.bajo?'<span class="pill ven">Reponer</span>':''}${p.activo?'':'<span class="pill pau">Pausado</span>'}<small>Stock: ${fmtCant(p.stock)} · ${pesosDec(p.costo)} c/u · rinde ${esc(p.rinde)} → ${pesosDec(p.porServicio)} por servicio</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button><button type="button" class="btn b-no" data-s="editar">EDITAR</button><button type="button" class="btn b-no" data-s="${p.activo?'pausar':'activar'}">${p.activo?'PAUSAR':'ACTIVAR'}</button></div></div>`).join('')).join('') : '<p class="pmsg">Todavía no hay productos. Cargalos con "+ Producto nuevo" para que el equipo pueda marcarlos.</p>';
+  $('stLista').innerHTML = r.productos.length ? Object.keys(cats).sort().map(c => `<p class="pdia">${esc(c.toUpperCase())}</p>` + cats[c].map(p => `<div class="dc" style="${p.activo?'':'opacity:.6'}"><div><b>${esc(p.nombre)}</b>${p.bajo?'<span class="pill ven">Reponer</span>':''}${p.activo?'':'<span class="pill pau">Pausado</span>'}<small>Stock: ${fmtCant(p.stock)} · ${pesosDec(p.costo)} c/u · rinde ${fmtCant(p.rinde)} → ${pesosDec(p.porServicio)} por servicio</small></div><div class="acc" data-prod="${esc(p.id)}"><button type="button" class="btn b-ok" data-s="reponer">REPONER</button><button type="button" class="btn b-no" data-s="editar">EDITAR</button><button type="button" class="btn b-no" data-s="${p.activo?'pausar':'activar'}">${p.activo?'PAUSAR':'ACTIVAR'}</button></div></div>`).join('')).join('') : '<p class="pmsg">Todavía no hay productos. Cargalos con "+ Producto nuevo" para que el equipo pueda marcarlos.</p>';
 }
 function stAbrir(p, pedido) {
   const f = $('stForm'); f.hidden = false; $('stErr').textContent = '';
   f.dataset.id = p?.id || ''; f.dataset.pedido = pedido?.id || '';
   $('stNom').value = p?.nombre || pedido?.producto || ''; $('stCat').value = p?.categoria || '';
-  $('stStock').value = p ? fmtCant(p.stock) : 0; $('stMin').value = p ? fmtCant(p.minimo) : 1; $('stCosto').value = p ? String(p.costo).replace('.', ',') : ''; $('stRinde').value = p ? p.rinde : '';
+  $('stStock').value = p ? fmtCant(p.stock) : 0; $('stMin').value = p ? fmtCant(p.minimo) : 1; $('stCosto').value = p ? String(p.costo).replace('.', ',') : ''; $('stRinde').value = p ? fmtCant(p.rinde) : '';
   $('stBtn').textContent = p ? 'GUARDAR CAMBIOS' : 'GUARDAR PRODUCTO';
   f.scrollIntoView({behavior:'smooth', block:'center'}); $('stNom').focus({preventScroll:true});
 }
