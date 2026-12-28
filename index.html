@@ -794,7 +794,7 @@ const demo = (() => {
             if (L !== base) mem.horarios.push({fecha:d.fecha, dia:-1, hora:d.hora, lugares:L});
           } else {
             mem.horarios = hs.filter(h => !(!h.fecha && h.dia === Number(d.dia) && h.hora === d.hora));
-            if (L !== C.capacidad) mem.horarios.push({fecha:'', dia:Number(d.dia), hora:d.hora, lugarefs:L});
+            if (L !== C.capacidad) mem.horarios.push({fecha:'', dia:Number(d.dia), hora:d.hora, lugares:L});
           }
           save();
           return {ok:true, ocupados: d.fecha ? mem.reservas.filter(r => r.fecha === d.fecha && activa(r) && bloques(r.hora, r.termina).includes(d.hora)).length : 0};
@@ -941,10 +941,11 @@ const demo = (() => {
   };
 })();
 
-async function apiGet(params) {
+async function apiGet(params, espera) {
   if (DEMO) return demo.get(params);
-  const r = await fetch(SCRIPT_URL + '?' + new URLSearchParams(params));
-  return r.json();
+  const ctl = espera ? new AbortController() : null, t = ctl ? setTimeout(() => ctl.abort(), espera) : 0;
+  try { const r = await fetch(SCRIPT_URL + '?' + new URLSearchParams(params), ctl ? {signal:ctl.signal} : {}); return await r.json(); }
+  finally { clearTimeout(t); }
 }
 async function apiPost(body) {
   if (DEMO) return demo.post(body);
@@ -1171,11 +1172,15 @@ $('otro').addEventListener('click', () => {
 const A = {pin:'', vista:null, sel:null, datos:{bloqueos:[], reservas:[], estados:[]}};
 try { A.pin = sessionStorage.getItem('em_pin') || ''; } catch(e) {}
 
-function rutas() {
+function mostrarVista() {
   const adm = location.hash === '#admin', eq = location.hash === '#equipo';
   $('sitio').style.display = adm || eq ? 'none' : '';
   $('admin').style.display = adm ? 'block' : 'none';
   $('equipo').style.display = eq ? 'block' : 'none';
+  return {adm, eq};
+}
+function rutas() {
+  const {adm, eq} = mostrarVista();
   if (adm) { scrollTo(0,0); if (A.pin) entrar(A.pin, true); }
   else if (eq) { scrollTo(0,0); if (M.pin) mEntrar(M.pin, true); }
   else refrescarPromos();
@@ -1776,7 +1781,8 @@ async function refrescarPromos() {
 /* ---------- Arranque ---------- */
 async function start(prev) {
   if (DEMO) $('demo').style.display = 'block';
-  if (!DEMO) { try { const r = await apiGet({action:'config'}); if (r.ok) C = {...C, ...r}; } catch (e) {} }
+  mostrarVista(); // el panel y el portal aparecen enseguida, sin esperar a Google
+  if (!DEMO) { try { const r = await apiGet({action:'config'}, 12000); if (r.ok) C = {...C, ...r}; } catch (e) {} }
   else { C.promos = demo.promos(); C.equipo = demo.equipo(); }
   if (prev && prev.S) Object.assign(S, prev.S, {vista:null});
   renderServicios(); renderManis(); render(); rutas();
